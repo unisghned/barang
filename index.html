@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarangCari — Agen Pancasila</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- CSS Variables & Design System --- */
+        :root {
+            --primary: #1e3a8a;       /* Biru Dongker */
+            --primary-dark: #1e293b;
+            --primary-light: #dbeafe;
+            --accent: #06b6d4;        /* Cyan */
+            --warning: #f97316;       /* Oranye */
+            --success: #10b981;       /* Hijau */
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --radius: 18px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        /* --- Responsive Container --- */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            padding: 18px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            stroke-width: 2.5;
+        }
+
+        .badge-pancasila {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* --- Hero Card --- */
+        .hero-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-card p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-bottom: 16px;
+        }
+
+        /* Toggle Button Hilang vs Ditemukan */
+        .toggle-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: white;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Search & Filter --- */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            background: transparent;
+        }
+
+        /* --- Feed Item Cards --- */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .item-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .item-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Aspect ratio container gambar */
+        .item-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        /* Blur effect jika keamanan data diaktifkan */
+        .item-image.blurred {
+            filter: blur(8px);
+            transform: scale(1.05);
+        }
+
+        .item-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .status-tag.found {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-tag.lost {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .item-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Match Indicator Badge */
+        .match-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecfeff;
+            color: #0e7490;
+            border: 1px solid #a5f3fc;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .btn-claim {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-claim:hover {
+            background: var(--primary-dark);
+        }
+
+        /* --- Modal Verification --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .verify-box {
+            background: var(--bg);
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .verify-box p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .verify-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        /* --- Pancasila Footer Card --- */
+        .pancasila-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 14px;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pancasila-icon {
+            color: var(--primary);
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .pancasila-card p {
+            font-size: 0.72rem;
+            color: #1e40af;
+            line-height: 1.4;
+        }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            z-index: 200;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="navbar">
+            <div class="logo">
+                <i data-lucide="search-check" class="logo-icon"></i>
+                <span>Barang<strong>Cari</strong></span>
+            </div>
+            <div class="badge-pancasila">
+                <i data-lucide="shield-check"></i>
+                <span>Jujur & Aman</span>
+            </div>
+        </header>
+
+        <!-- Hero Card -->
+        <section class="hero-card">
+            <h2>Kembalikan Hak Milik Sesama</h2>
+            <p>Platform terintegrasi penemuan & kehilangan barang dengan verifikasi foto & fitur rahasia.</p>
+            
+            <div class="toggle-box">
+                <button class="toggle-btn active" id="btnTabFound">Ditemukan (3)</button>
+                <button class="toggle-btn" id="btnTabLost">Dicari Hilang (2)</button>
+            </div>
+        </section>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <i data-lucide="search" style="color: var(--text-muted); width: 18px;"></i>
+            <input type="text" id="searchInput" placeholder="Cari barang (misal: Kunci, Dompet, HP)...">
+        </div>
+
+        <!-- Dynamic Feed List -->
+        <main class="feed-container" id="feedContainer">
+            <!-- Feed Items rendered via JS -->
+        </main>
+
+        <!-- Pancasila Card -->
+        <section class="pancasila-card">
+            <i data-lucide="heart-handshake" class="pancasila-icon"></i>
+            <div>
+                <p><strong>Aksi Agen Pancasila (Sila ke-2 & ke-5):</strong> Menumbuhkan budaya kejujuran dan saling peduli untuk mengembalikan barang ke pemiliknya yang sah.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Verification Modal -->
+    <div class="modal-overlay" id="verifyModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Verifikasi Kepemilikan</h3>
+                <button class="btn-close" id="btnCloseModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="verify-box">
+                <p id="modalQuestion">Pertanyaan Verifikasi Penemu:</p>
+                <input type="text" id="verifyAnswer" class="verify-input" placeholder="Jawaban kamu...">
+            </div>
+            <button class="btn-claim" id="btnSubmitClaim">
+                <i data-lucide="send"></i> Kirim Klaim Kepemilikan
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" style="color: var(--accent);"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        // Data Mockup Barang dengan URL Gambar (Sample Google/Unsplash)
+        const itemsData = [
+            {
+                id: 1,
+                type: 'found',
+                title: 'Kunci Motor Honda + Gantungan Anime',
+                location: 'Kantin Sekolah (Lapak Bakso)',
+                time: 'Hari ini, 10.15 WIB',
+                image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&auto=format&fit=crop&q=80',
+                blurImage: false,
+                match: 'Kemiripan 92% dengan laporanmu',
+                question: 'Apa nama karakter/stiker pada gantungan kunci tersebut?'
+            },
+            {
+                id: 2,
+                type: 'found',
+                title: 'Botol Minum Tupperware Hitam',
+                location: 'Perpustakaan Lantai 2',
+                time: 'Kemarin, 14.00 WIB',
+                image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&auto=format&fit=crop&q=80',
+                blurImage: false,
+                match: 'Kemiripan 78%',
+                question: 'Ada stiker angka atau nama apa di bagian bawah botol?'
+            },
+            {
+                id: 3,
+                type: 'found',
+                title: 'Dompet Kulit Cokelat (Fitur Buram Privasi)',
+                location: 'Pos Satpam Gerbang Depan',
+                time: '3 hari lalu',
+                image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format&fit=crop&q=80',
+                blurImage: true, // Disamarkan demi keamanan uang/kartu identitas
+                match: null,
+                question: 'Sebutkan jumlah lembaran uang atau merek kartu di dalamnya.'
+            },
+            {
+                id: 4,
+                type: 'lost',
+                title: 'Kacamata Frame Hitam Merek Minus',
+                location: 'Area Laboratorium Komputer',
+                time: 'Kemarin, 11.30 WIB',
+                image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&auto=format&fit=crop&q=80',
+                blurImage: false,
+                match: null,
+                question: 'Sebutkan bentuk atau warna tempat/kotak kacamatanya.'
+            },
+            {
+                id: 5,
+                type: 'lost',
+                title: 'Buku Catatan Matematika Cover Biru',
+                location: 'Ruang Kelas 11-A',
+                time: 'Hari ini, 08.00 WIB',
+                image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80',
+                blurImage: false,
+                match: null,
+                question: 'Sebutkan nama lengkap yang tertulis di halaman pertama.'
+            }
+        ];
+
+        let currentTab = 'found';
+        let selectedItem = null;
+
+        // DOM Elements
+        const feedContainer = document.getElementById('feedContainer');
+        const btnTabFound = document.getElementById('btnTabFound');
+        const btnTabLost = document.getElementById('btnTabLost');
+        const searchInput = document.getElementById('searchInput');
+
+        const verifyModal = document.getElementById('verifyModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalQuestion = document.getElementById('modalQuestion');
+        const verifyAnswer = document.getElementById('verifyAnswer');
+        const btnCloseModal = document.getElementById('btnCloseModal');
+        const btnSubmitClaim = document.getElementById('btnSubmitClaim');
+
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // Render Feed Items
+        function renderFeed(filterText = '') {
+            feedContainer.innerHTML = '';
+
+            const filteredItems = itemsData.filter(item => {
+                const matchesTab = item.type === currentTab;
+                const matchesSearch = item.title.toLowerCase().includes(filterText.toLowerCase()) ||
+                                      item.location.toLowerCase().includes(filterText.toLowerCase());
+                return matchesTab && matchesSearch;
+            });
+
+            if (filteredItems.length === 0) {
+                feedContainer.innerHTML = `
+                    <div style="text-align: center; padding: 30px 10px; color: var(--text-muted);">
+                        <i data-lucide="package-open" style="width: 40px; height: 40px; margin-bottom: 8px; opacity: 0.5;"></i>
+                        <p style="font-size: 0.85rem;">Tidak ada barang yang ditemukan.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+
+                card.innerHTML = `
+                    <div class="item-image-wrapper">
+                        <img src="${item.image}" alt="${item.title}" class="item-image ${item.blurImage ? 'blurred' : ''}" loading="lazy">
+                    </div>
+
+                    <div class="item-card-body">
+                        <div class="item-header">
+                            <span class="status-tag ${item.type}">
+                                ${item.type === 'found' ? 'Ditemukan' : 'Dicari Hilang'}
+                            </span>
+                            <div class="item-meta">
+                                <span><i data-lucide="clock" style="width: 12px;"></i> ${item.time}</span>
+                            </div>
+                        </div>
+
+                        <div class="item-title">${item.title}</div>
+
+                        <div class="item-meta">
+                            <span><i data-lucide="map-pin" style="width: 12px; color: var(--primary);"></i> ${item.location}</span>
+                        </div>
+
+                        ${item.match ? `
+                            <div class="match-badge">
+                                <i data-lucide="sparkles" style="width: 14px;"></i>
+                                <span>${item.match}</span>
+                            </div>
+                        ` : ''}
+
+                        <button class="btn-claim" onclick="openVerification(${item.id})">
+                            <i data-lucide="shield-alert" style="width: 14px;"></i> 
+                            ${item.type === 'found' ? 'Klaim Barang Ini' : 'Bantu Laporkan Ditemukan'}
+                        </button>
+                    </div>
+                `;
+
+                feedContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Switch Tabs
+        btnTabFound.addEventListener('click', () => {
+            currentTab = 'found';
+            btnTabFound.classList.add('active');
+            btnTabLost.classList.remove('active');
+            renderFeed(searchInput.value);
+        });
+
+        btnTabLost.addEventListener('click', () => {
+            currentTab = 'lost';
+            btnTabLost.classList.add('active');
+            btnTabFound.classList.remove('active');
+            renderFeed(searchInput.value);
+        });
+
+        // Search Filter
+        searchInput.addEventListener('input', (e) => {
+            renderFeed(e.target.value);
+        });
+
+        // Open Verification Modal
+        window.openVerification = function(id) {
+            selectedItem = itemsData.find(item => item.id === id);
+            if (!selectedItem) return;
+
+            modalTitle.textContent = selectedItem.type === 'found' ? 'Verifikasi Klaim Pemilik' : 'Bantu Temukan Barang';
+            modalQuestion.textContent = `Pertanyaan Keamanan: "${selectedItem.question}"`;
+            verifyAnswer.value = '';
+
+            verifyModal.classList.add('active');
+        };
+
+        // Close Modal
+        btnCloseModal.addEventListener('click', () => {
+            verifyModal.classList.remove('active');
+        });
+
+        // Submit Claim
+        btnSubmitClaim.addEventListener('click', () => {
+            if (verifyAnswer.value.trim() === '') {
+                showToast('Mohon isi jawaban verifikasi dulu ya!');
+                return;
+            }
+
+            verifyModal.classList.remove('active');
+            showToast('Klaim terkirim! Menunggu verifikasi penemu.');
+        });
+
+        // Toast Helper
+        function showToast(msg) {
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initial Render
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderFeed();
+        });
+    </script>
+</body>
+</html>
