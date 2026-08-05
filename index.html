@@ -3,532 +3,958 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BarangCari — Universal Responsive</title>
-    <!-- Font & Icons -->
+    <title>BarangCari x POLRI Presisi — AI Vision Lens & National Lost/Found Portal</title>
+    
+    <!-- Google Fonts, Lucide Icons, Leaflet Maps -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         :root {
-            --primary: #1e3a8a;
-            --primary-dark: #0f172a;
-            --primary-light: #dbeafe;
-            --accent: #06b6d4;
-            --text: #0f172a;
+            --polri-navy: #060b19;
+            --polri-blue-light: #1e293b;
+            --polri-gold: #fb8b24;
+            --polri-gold-bright: #ffb703;
+            --accent-cyan: #00b4d8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --danger-red: #ef4444;
+            --success-green: #10b981;
+            
+            --bg-dark: #030712;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --glass-card: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-blur: blur(18px);
+            --modal-bg: rgba(15, 23, 42, 0.98);
+            --input-bg: rgba(255, 255, 255, 0.05);
+
+            --shadow-glow: 0 10px 35px -5px rgba(0, 180, 216, 0.22);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.light-theme {
+            --bg-dark: #f1f5f9;
+            --text-main: #0f172a;
             --text-muted: #64748b;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            --radius: 16px;
-            --transition: all 0.25s ease;
+            --glass-card: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(15, 23, 42, 0.12);
+            --modal-bg: rgba(255, 255, 255, 0.99);
+            --input-bg: rgba(15, 23, 42, 0.05);
         }
 
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            margin: 0; padding: 0; box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            display: flex;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             min-height: 100vh;
-        }
-
-        /* --- Layout Desktop / Laptop --- */
-        .sidebar {
-            width: 260px;
-            background: var(--primary-dark);
-            color: white;
-            padding: 24px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex-shrink: 0;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.25rem;
-            font-weight: 800;
-        }
-
-        .brand-icon { color: var(--accent); }
-
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 32px;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 12px;
-            color: #94a3b8;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
+            display: flex; flex-direction: column;
+            overflow-x: hidden;
             transition: var(--transition);
         }
 
-        .nav-item:hover, .nav-item.active {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
+        /* --- TOP POLRI EMERGENCY BAR --- */
+        .top-polri-bar {
+            background: #02050e;
+            color: white; padding: 8px 32px; font-size: 0.75rem;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
         }
 
-        .nav-item.active { border-left: 4px solid var(--accent); }
-
-        .pancasila-badge {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 0.72rem;
-            color: #cbd5e1;
-            line-height: 1.4;
+        .polri-badge {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 800; color: var(--polri-gold-bright);
+            letter-spacing: 0.5px;
         }
 
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            height: 100vh;
-        }
-
-        .top-bar {
-            background: var(--card-bg);
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg);
-            padding: 10px 16px;
-            border-radius: 20px;
-            width: 100%;
-            max-width: 380px;
-            border: 1px solid #cbd5e1;
-        }
-
-        .search-box input {
-            border: none;
-            outline: none;
-            background: transparent;
-            width: 100%;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-
-        .dashboard-body {
-            display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 24px;
-            padding: 24px;
-            flex: 1;
-        }
-
-        .items-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
-            align-content: start;
-        }
-
-        .item-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
-            cursor: pointer;
+        .call-110 {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white; padding: 6px 16px; border-radius: 30px;
+            font-weight: 800; text-decoration: none; display: flex;
+            align-items: center; gap: 6px; font-size: 0.72rem;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
             transition: var(--transition);
         }
 
-        .item-card:hover, .item-card.selected {
-            border-color: var(--primary);
-            transform: translateY(-3px);
+        .call-110:hover { transform: scale(1.05); }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: var(--glass-card);
+            padding: 16px 32px; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            position: sticky; top: 0; z-index: 900;
         }
 
-        .item-card.selected { box-shadow: 0 0 0 2px var(--primary); }
-
-        .item-img-box {
-            width: 100%;
-            height: 130px;
-            background: #e2e8f0;
-            overflow: hidden;
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 1.4rem; font-weight: 800; color: var(--text-main);
+            text-decoration: none;
         }
 
-        .item-img {
-            width: 100%; height: 100%; object-fit: cover;
+        .logo-icon {
+            color: var(--polri-gold);
+            filter: drop-shadow(0 0 8px rgba(251, 139, 36, 0.5));
         }
 
-        .item-img.blurred { filter: blur(8px); transform: scale(1.05); }
+        .btn-action-group { display: flex; gap: 12px; align-items: center; }
 
-        .item-card-content {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .btn-theme-toggle {
+            background: var(--input-bg); border: 1px solid var(--glass-border);
+            color: var(--text-main); padding: 10px 14px; border-radius: var(--radius-md);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 0.82rem; font-weight: 700; transition: var(--transition);
         }
 
-        .status-pill {
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 12px;
-            width: fit-content;
-            text-transform: uppercase;
+        .btn-glass-gold {
+            background: linear-gradient(135deg, var(--polri-gold) 0%, var(--polri-gold-bright) 100%);
+            color: #060b19; padding: 10px 20px; border-radius: var(--radius-md);
+            border: none; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 20px rgba(251, 139, 36, 0.3); transition: var(--transition);
         }
 
-        .status-pill.found { background: #d1fae5; color: #065f46; }
-        .status-pill.lost { background: #ffedd5; color: #9a3412; }
+        .btn-glass-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(251, 139, 36, 0.5); }
 
-        .item-card-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .btn-glass-red {
+            background: rgba(239, 68, 68, 0.15); color: var(--danger-red);
+            padding: 10px 20px; border-radius: var(--radius-md);
+            border: 1px solid rgba(239, 68, 68, 0.4); font-weight: 800; font-size: 0.82rem;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
+            backdrop-filter: blur(8px); transition: var(--transition);
         }
 
-        .item-card-sub {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            display: flex; align-items: center; gap: 4px;
+        .btn-glass-red:hover { background: rgba(239, 68, 68, 0.25); transform: translateY(-2px); }
+
+        /* --- HERO SECTION WITH GOOGLE LENS SEARCH ENGINE --- */
+        .hero-fullscreen {
+            position: relative; width: 100%; min-height: calc(100vh - 90px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 60px 32px; background: 
+                radial-gradient(circle at 15% 30%, rgba(0, 180, 216, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 85% 70%, rgba(251, 139, 36, 0.12) 0%, transparent 45%),
+                var(--bg-dark);
+            overflow: hidden; text-align: center;
         }
 
-        .detail-panel {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid #e2e8f0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            align-self: start;
+        .hero-fullscreen::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px; pointer-events: none;
         }
 
-        .detail-img-wrapper {
-            width: 100%; height: 180px; border-radius: 12px; overflow: hidden;
+        .hero-badge-pill {
+            background: rgba(0, 180, 216, 0.12); color: var(--accent-cyan);
+            border: 1px solid rgba(0, 180, 216, 0.3); padding: 8px 20px;
+            border-radius: 30px; font-size: 0.78rem; font-weight: 800;
+            display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px;
+            letter-spacing: 0.5px; box-shadow: 0 0 20px rgba(0, 180, 216, 0.2);
         }
 
-        .detail-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-
-        .btn-action {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: var(--primary);
-            color: white;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+        .hero-title {
+            font-size: 3.4rem; font-weight: 800; color: var(--text-main);
+            line-height: 1.15; max-width: 900px; margin: 0 auto 18px;
         }
 
-        /* --- Mobile Navigation (Navigasi Bawah) --- */
-        .mobile-tab-bar {
-            display: none;
-            position: fixed;
-            bottom: 0; left: 0; width: 100%;
-            background: var(--card-bg);
-            border-top: 1px solid #e2e8f0;
-            padding: 8px 16px;
-            justify-content: space-around;
-            z-index: 90;
+        .hero-title span {
+            background: linear-gradient(135deg, var(--polri-gold) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        .mobile-tab-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            border: none; background: transparent; cursor: pointer;
+        .hero-subtitle {
+            font-size: 1.05rem; color: var(--text-muted); max-width: 720px;
+            margin: 0 auto 36px; line-height: 1.6;
         }
 
-        .mobile-tab-btn.active { color: var(--primary); }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: var(--transition);
-            z-index: 100; padding: 16px;
+        /* GOOGLE LENS SEARCH BAR HOME UI */
+        .lens-search-box-container {
+            width: 100%; max-width: 780px; margin: 0 auto 40px; position: relative; z-index: 20;
         }
 
+        .lens-search-bar {
+            background: var(--glass-card); border: 2px solid var(--glass-border);
+            border-radius: 40px; padding: 10px 14px 10px 24px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+            backdrop-filter: blur(20px); transition: var(--transition);
+        }
+
+        .lens-search-bar:focus-within {
+            border-color: var(--accent-cyan); box-shadow: 0 20px 60px rgba(0, 180, 216, 0.3);
+        }
+
+        .lens-input {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: var(--text-main); font-size: 1rem; font-weight: 600;
+        }
+
+        .lens-input::placeholder { color: var(--text-muted); font-weight: 500; }
+
+        .btn-lens-camera {
+            background: rgba(0, 180, 216, 0.15); border: 1px solid rgba(0, 180, 216, 0.4);
+            color: var(--accent-cyan); padding: 10px 18px; border-radius: 30px;
+            font-weight: 800; font-size: 0.82rem; cursor: pointer; display: flex;
+            align-items: center; gap: 8px; transition: var(--transition);
+        }
+
+        .btn-lens-camera:hover {
+            background: var(--accent-cyan); color: #060b19; transform: scale(1.05);
+        }
+
+        .btn-lens-search {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+            color: white; border: none; padding: 12px 24px; border-radius: 30px;
+            font-weight: 800; font-size: 0.88rem; cursor: pointer; display: flex;
+            align-items: center; gap: 8px; transition: var(--transition);
+        }
+
+        .btn-lens-search:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 180, 216, 0.5); }
+
+        /* AI Camera Scanner Overlay Modal */
+        .lens-preview-card {
+            background: var(--glass-card); border: 1px dashed var(--accent-cyan);
+            border-radius: var(--radius-lg); padding: 20px; margin-top: 16px;
+            display: none; flex-direction: column; align-items: center; gap: 14px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .scanning-viewfinder {
+            width: 220px; height: 160px; border-radius: var(--radius-md);
+            position: relative; overflow: hidden; border: 2px solid var(--accent-cyan);
+            background: #000;
+        }
+
+        .scanning-line {
+            width: 100%; height: 3px; background: var(--accent-cyan);
+            position: absolute; top: 0; left: 0;
+            box-shadow: 0 0 15px var(--accent-cyan);
+            animation: scanAnimation 2s infinite ease-in-out;
+        }
+
+        @keyframes scanAnimation {
+            0% { top: 0%; }
+            50% { top: 95%; }
+            100% { top: 0%; }
+        }
+
+        /* QUICK STATS DASHBOARD BAR */
+        .quick-stats-row {
+            display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; z-index: 10;
+        }
+
+        .stat-pill-card {
+            background: var(--glass-card); border: 1px solid var(--glass-border);
+            padding: 12px 24px; border-radius: var(--radius-md); backdrop-filter: blur(12px);
+            display: flex; align-items: center; gap: 12px; font-size: 0.85rem;
+        }
+
+        .stat-number { font-size: 1.2rem; font-weight: 800; color: var(--polri-gold-bright); }
+
+        /* --- SECTION BASE LAYOUT --- */
+        .section { padding: 60px 32px; max-width: 1280px; margin: 0 auto; width: 100%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+        .section-title { font-size: 1.6rem; font-weight: 800; color: var(--text-main); }
+        .section-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* --- MAP RADAR STATIONS (20 WILAYAH / 200 POLSEK) --- */
+        .city-select-box {
+            background: var(--glass-card); border: 1px solid var(--glass-border);
+            padding: 8px 16px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px;
+        }
+
+        .custom-select { background: transparent; border: none; color: var(--text-main); font-weight: 700; font-size: 0.88rem; outline: none; cursor: pointer; }
+        .custom-select option { background: var(--bg-dark); color: var(--text-main); }
+
+        .map-glass-wrapper {
+            background: var(--glass-card); border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg); overflow: hidden; display: grid; grid-template-columns: 1fr 380px;
+            box-shadow: var(--shadow-glow); transition: var(--transition);
+        }
+
+        #policeMap { width: 100%; height: 480px; }
+        .map-sidebar { background: var(--glass-card); padding: 20px; border-left: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: 480px; }
+        .station-card { background: var(--input-bg); border: 1px solid var(--glass-border); padding: 14px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
+        .station-card:hover { background: rgba(0, 180, 216, 0.1); border-color: var(--accent-cyan); transform: translateX(4px); }
+
+        /* --- FEED GALERI BARANG GRID --- */
+        .tab-feed-container { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .tab-feed-btn { padding: 10px 22px; border-radius: 30px; font-size: 0.82rem; font-weight: 700; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+        .tab-feed-btn.active { background: var(--accent-cyan); color: white; border-color: var(--accent-cyan); box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3); }
+
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+        .item-card { background: var(--glass-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: var(--transition); }
+        .item-card:hover { transform: translateY(-8px); border-color: var(--accent-cyan); box-shadow: 0 20px 40px -10px var(--shadow-glow); }
+
+        .item-img-wrapper { width: 100%; height: 190px; position: relative; background: #0f172a; overflow: hidden; }
+        .item-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .item-card:hover .item-img { transform: scale(1.08); }
+
+        .type-badge { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 20px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+        .type-badge.found { background: rgba(16, 185, 129, 0.25); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .type-badge.lost { background: rgba(239, 68, 68, 0.25); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+        .verif-officer-pill { position: absolute; bottom: 10px; left: 10px; background: rgba(6, 11, 25, 0.88); color: var(--polri-gold-bright); padding: 3px 10px; border-radius: 12px; font-size: 0.68rem; font-weight: 800; backdrop-filter: blur(4px); display: flex; align-items: center; gap: 4px; border: 1px solid rgba(251, 139, 36, 0.3); }
+
+        .item-card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .item-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
+        .item-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+        .sec-detail-box { background: rgba(255,255,255,0.03); border: 1px dashed var(--glass-border); padding: 10px; border-radius: 10px; font-size: 0.75rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
+
+        /* LIVE SYSTEM LOG TERMINAL WIDGET */
+        .terminal-log-box {
+            background: #02050e; border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg); padding: 20px; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem; color: var(--accent-cyan); display: flex; flex-direction: column; gap: 8px;
+            max-height: 180px; overflow-y: auto; box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .terminal-line { display: flex; gap: 10px; }
+        .terminal-time { color: var(--polri-gold-bright); }
+
+        /* --- MODAL DIALOGS --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(12px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: var(--transition); z-index: 2000; padding: 20px; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-glass-card { background: var(--modal-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); width: 100%; max-width: 660px; max-height: 92vh; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
 
-        .modal-card {
-            background: white; padding: 24px; border-radius: 20px; width: 100%; max-width: 380px;
-            display: flex; flex-direction: column; gap: 16px;
-        }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-main); }
+        .form-input { background: var(--input-bg); border: 1px solid var(--glass-border); padding: 10px 14px; border-radius: var(--radius-md); color: var(--text-main); outline: none; font-size: 0.85rem; }
+        .form-input:focus { border-color: var(--accent-cyan); }
 
-        /* ==========================================
-           RESPONSIVE DESIGN SYSTEM (TAMPILAN HP)
-           ========================================== */
-        @media (max-width: 768px) {
-            body { flex-direction: column; }
-            .sidebar { display: none; } /* Sembunyikan sidebar di HP */
-            
-            .main-content { height: auto; padding-bottom: 70px; }
-            
-            .top-bar {
-                padding: 12px 16px;
-                flex-direction: column;
-                gap: 10px;
-                align-items: stretch;
-            }
+        /* MEDIA SLOTS GRID */
+        .upload-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+        .upload-slot-card { background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--glass-border); border-radius: var(--radius-md); padding: 12px; text-align: center; cursor: pointer; transition: var(--transition); }
+        .upload-slot-card:hover { border-color: var(--accent-cyan); background: rgba(0, 180, 216, 0.05); }
 
-            .search-box { max-width: 100%; }
+        /* FOOTER */
+        footer { background: rgba(2, 5, 14, 0.95); border-top: 1px solid var(--glass-border); padding: 60px 32px 30px; margin-top: 60px; }
+        .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; color: white; }
+        .footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
 
-            .dashboard-body {
-                grid-template-columns: 1fr; /* 1 Kolom untuk HP */
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .detail-panel { display: none; } /* Sembunyikan panel samping di HP */
-            .mobile-tab-bar { display: flex; } /* Tampilkan menu navigasi bawah di HP */
-
-            .items-grid {
-                grid-template-columns: repeat(2, 1fr); /* 2 Kolom kartu ringkas di HP */
-                gap: 12px;
-            }
-
-            .item-img-box { height: 110px; }
+        @media (max-width: 868px) {
+            .navbar { padding: 12px 16px; flex-direction: column; gap: 12px; }
+            .hero-title { font-size: 2.2rem; }
+            .lens-search-bar { flex-direction: column; border-radius: var(--radius-lg); padding: 16px; }
+            .map-glass-wrapper { grid-template-columns: 1fr; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+            #policeMap { height: 300px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Sidebar Desktop -->
-    <aside class="sidebar">
-        <div>
-            <div class="brand">
-                <i data-lucide="search-check" class="brand-icon"></i>
-                <span>BarangCari</span>
-            </div>
-            <nav class="nav-menu">
-                <div class="nav-item active" id="tabFound">
-                    <i data-lucide="package-search"></i> Ditemukan (10)
-                </div>
-                <div class="nav-item" id="tabLost">
-                    <i data-lucide="help-circle"></i> Dicari Hilang (10)
-                </div>
-            </nav>
+    <!-- Emergency POLRI Bar -->
+    <div class="top-polri-bar">
+        <div class="polri-badge">
+            <i data-lucide="shield-check"></i> PRESISI POLRI — SUPER APP INTEGRASI LINTAS POLSEK
         </div>
-        <div class="pancasila-badge">
-            <strong>Agen Pancasila</strong><br>
-            Aksi kejujuran & integritas dalam pengembalian barang.
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <header class="top-bar">
-            <div style="font-weight: 800; color: var(--primary); font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-                <i data-lucide="search-check" class="brand-icon"></i> BarangCari
-            </div>
-            <div class="search-box">
-                <i data-lucide="search" style="color: var(--text-muted); width: 18px;"></i>
-                <input type="text" id="searchInput" placeholder="Cari barang atau lokasi...">
-            </div>
-        </header>
-
-        <div class="dashboard-body">
-            <!-- Grid Produk -->
-            <div class="items-grid" id="itemsGrid"></div>
-
-            <!-- Panel Detail Desktop -->
-            <div class="detail-panel" id="detailPanel"></div>
-        </div>
-    </main>
-
-    <!-- Mobile Navigation Bar (HP Settings) -->
-    <div class="mobile-tab-bar">
-        <button class="mobile-tab-btn active" id="mTabFound">
-            <i data-lucide="package-search"></i> Ditemukan
-        </button>
-        <button class="mobile-tab-btn" id="mTabLost">
-            <i data-lucide="help-circle"></i> Hilang
-        </button>
+        <a href="tel:110" class="call-110">
+            <i data-lucide="phone-call" style="width: 12px;"></i> DARURAT 110
+        </a>
     </div>
 
-    <!-- Modal Verification -->
-    <div class="modal-overlay" id="verifyModal">
-        <div class="modal-card">
-            <h3 style="font-size: 1rem;">Verifikasi Kepemilikan</h3>
-            <p id="modalQuestion" style="font-size: 0.8rem; color: var(--text-muted);"></p>
-            <input type="text" id="verifyAnswer" placeholder="Jawaban verifikasi kamu..." style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none;">
-            <button class="btn-action" id="btnSubmitClaim">Kirim Klaim</button>
-            <button style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;" onclick="document.getElementById('verifyModal').classList.remove('active')">Batal</button>
+    <!-- Glass Navbar -->
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <i data-lucide="shield-check" class="logo-icon"></i>
+            <span>Barang<strong>Cari</strong></span>
+        </a>
+
+        <div class="btn-action-group">
+            <button class="btn-theme-toggle" onclick="toggleTheme()" id="themeBtn">
+                <i data-lucide="sun" style="width:16px;"></i>
+            </button>
+            <button class="btn-glass-gold" onclick="openModal('modalPenemu')">
+                <i data-lucide="plus-circle"></i> Serahkan Barang Temuan
+            </button>
+            <button class="btn-glass-red" onclick="openModal('modalPencari')">
+                <i data-lucide="help-circle"></i> Lapor Barang Hilang
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION WITH GOOGLE LENS SEARCH ENGINE AT HOME -->
+    <section class="hero-fullscreen" id="home">
+        <div class="hero-badge-pill">
+            <i data-lucide="cpu" style="width:14px;"></i> ENGINE AI VISION SCANNER (LENS DETECTOR) AT HOME
+        </div>
+
+        <h1 class="hero-title">
+            Temukan Barang Hilang Secara Instant <span>Lewat Kamera AI</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Cukup ambil foto atau unggah gambar barang milikmu di halaman utama ini. AI Google Lens Detector akan memindai merk, model, dan ciri khusus secara otomatis untuk mencari di 200+ Polsek se-Indonesia.
+        </p>
+
+        <!-- GOOGLE LENS STYLE SEARCH ENGINE ON HOME -->
+        <div class="lens-search-box-container">
+            <div class="lens-search-bar">
+                <i data-lucide="search" style="color: var(--text-muted); width: 22px;"></i>
+                <input type="text" id="homeLensInput" class="lens-input" placeholder="Ketik nama barang ATAU gunakan Kamera Lens di kanan ->" oninput="liveFilterHome()">
+                
+                <input type="file" id="lensFilePicker" accept="image/*" hidden onchange="processHomeLensImage(this)">
+                
+                <button class="btn-lens-camera" onclick="document.getElementById('lensFilePicker').click()">
+                    <i data-lucide="camera" style="width: 18px;"></i>
+                    <span>Google Lens Camera</span>
+                </button>
+
+                <button class="btn-lens-search" onclick="executeHomeSearch()">
+                    <span>Cari Database</span>
+                </button>
+            </div>
+
+            <!-- Lens Preview AI Processing Box -->
+            <div class="lens-preview-card" id="lensPreviewCard">
+                <div class="scanning-viewfinder">
+                    <img id="lensImgPreview" style="width:100%; height:100%; object-fit:cover;" src="" alt="Lens Input">
+                    <div class="scanning-line"></div>
+                </div>
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan);" id="lensStatusText">
+                    Memindai Gambar dengan AI Vision (Fitur Feature Extraction)...
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Dashboard Bar -->
+        <div class="quick-stats-row">
+            <div class="stat-pill-card">
+                <i data-lucide="shield-check" style="color: var(--success-green);"></i>
+                <div>Barang Terverifikasi: <span class="stat-number">20+</span></div>
+            </div>
+            <div class="stat-pill-card">
+                <i data-lucide="building-2" style="color: var(--accent-cyan);"></i>
+                <div>Jaringan Kantor Polsek: <span class="stat-number">200+</span></div>
+            </div>
+            <div class="stat-pill-card">
+                <i data-lucide="map-pin" style="color: var(--polri-gold);"></i>
+                <div>Wilayah Tercover: <span class="stat-number">20 Kota</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PETA RADAR -->
+    <section class="section" id="peta">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Peta Radar Kantor Polsek (200+ Lokasi)</h2>
+                <p class="section-subtitle">Pilih wilayah dari 20 Kota Indonesia untuk mencocokkan kantor polisi pengelola.</p>
+            </div>
+
+            <div class="city-select-box">
+                <i data-lucide="map-pin" style="color: var(--accent-cyan);"></i>
+                <select id="citySelect" class="custom-select" onchange="changeCityRegion()"></select>
+            </div>
+        </div>
+
+        <div class="map-glass-wrapper">
+            <div id="policeMap"></div>
+            <div class="map-sidebar" id="stationListSidebar"></div>
+        </div>
+    </section>
+
+    <!-- SECTION FEED GALERI BARANG -->
+    <section class="section" id="barang">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Daftar Laporan Penemuan & Pencarian</h2>
+                <p class="section-subtitle">Menampilkan seluruh inventaris barang aman terverifikasi di Kantor Polsek.</p>
+            </div>
+        </div>
+
+        <div class="tab-feed-container">
+            <button class="tab-feed-btn active" onclick="switchFeedTab('all', this)">Semua Barang</button>
+            <button class="tab-feed-btn" onclick="switchFeedTab('found', this)">Barang Ditemukan (Aman di Polsek)</button>
+            <button class="tab-feed-btn" onclick="switchFeedTab('lost', this)">Barang Dicari (Laporan Korban)</button>
+        </div>
+
+        <div class="items-grid" id="itemsGrid"></div>
+    </section>
+
+    <!-- LIVE SYSTEM TERMINAL LOG SECTION -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Terminal Aktivitas BAP Real-time</h2>
+                <p class="section-subtitle">Log aktivitas verifikasi serah terima barang di jaringan Kantor Polsek.</p>
+            </div>
+        </div>
+        <div class="terminal-log-box" id="terminalLogBox"></div>
+    </section>
+
+    <!-- MODAL 1: FORM INPUT PENEMU -->
+    <div class="modal-overlay" id="modalPenemu">
+        <div class="modal-glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+                <div>
+                    <h3 style="font-size: 1.1rem; color: var(--polri-gold-bright); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="shield-check"></i> Form Penyerahan Barang (Penemu -> POLRI)
+                    </h3>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">Data diisi jujur sesuai hukum pasal penggelapan barang temuan.</p>
+                </div>
+                <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="closeModal('modalPenemu')"><i data-lucide="x"></i></button>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event, 'found')" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Barang *</label>
+                        <input type="text" id="fNama" class="form-input" placeholder="Misal: Dompet Kulit Eiger Cokelat" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori *</label>
+                        <select id="fKategori" class="form-input" required>
+                            <option value="Elektronik">Elektronik / HP / Laptop</option>
+                            <option value="Dokumen">Dompet / Paspor / Dokumen</option>
+                            <option value="Kunci">Kunci / Kendaraan</option>
+                            <option value="Perhiasan">Perhiasan / Jam Tangan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Unggah Media Visual Lengkap (Depan, Belakang, & Video) *</label>
+                    <div class="upload-slots-grid">
+                        <div class="upload-slot-card" onclick="document.getElementById('fFotoDepan').click()">
+                            <i data-lucide="image" style="width:20px; color:var(--accent-cyan);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Depan *</div>
+                            <input type="file" id="fFotoDepan" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
+                        </div>
+                        <div class="upload-slot-card" onclick="document.getElementById('fFotoBelakang').click()">
+                            <i data-lucide="image" style="width:20px; color:var(--accent-cyan);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Belakang *</div>
+                            <input type="file" id="fFotoBelakang" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
+                        </div>
+                        <div class="upload-slot-card" onclick="document.getElementById('fVideo').click()">
+                            <i data-lucide="video" style="width:20px; color:var(--polri-gold);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Video Kondisi *</div>
+                            <input type="file" id="fVideo" hidden accept="video/*" onchange="markSlotUploaded(this)" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Lengkap Saksi Penemu *</label>
+                        <input type="text" id="fPenemuNama" class="form-input" placeholder="Sesuai KTP" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto KTP Penemu (Dokumen Rahasia) *</label>
+                        <input type="file" id="fPenemuKTP" class="form-input" accept="image/*" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Polsek Tempat Serah Terima *</label>
+                        <select id="fPolsek" class="form-input" required>
+                            <option value="Polsek Margaasih">Polsek Margaasih (Kab. Bandung)</option>
+                            <option value="Polres Cimahi">Polres Cimahi</option>
+                            <option value="Polsek Bandung Kulon">Polsek Bandung Kulon</option>
+                            <option value="Polsek Kebayoran Baru">Polsek Kebayoran Baru (Jakarta)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Petugas Polsek Penerima *</label>
+                        <input type="text" id="fPolisiNama" class="form-input" placeholder="Misal: Bripka Heri Setiawan" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi Detail & Pertanyaan Ciri Khusus Rahasia *</label>
+                    <textarea id="fDeskripsi" class="form-input" style="height: 70px;" placeholder="Tulis deskripsi selengkap-lengkapnya..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-glass-gold" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
+                    <i data-lucide="check-circle-2"></i> Terbitkan BAP Penyerahan Resmi
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- Data Script -->
+    <!-- MODAL 2: FORM PENCARI -->
+    <div class="modal-overlay" id="modalPencari">
+        <div class="modal-glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+                <div>
+                    <h3 style="font-size: 1.1rem; color: var(--danger-red); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="alert-circle"></i> Form Laporan Kehilangan (Pelapor Korban)
+                    </h3>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">Masukkan informasi akurat untuk mencocokkan dengan database.</p>
+                </div>
+                <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="closeModal('modalPencari')"><i data-lucide="x"></i></button>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event, 'lost')" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Barang Hilang *</label>
+                        <input type="text" id="lNama" class="form-input" placeholder="Misal: HP Samsung S21 Hitam" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Perkiraan Lokasi Terlihat *</label>
+                        <input type="text" id="lLokasi" class="form-input" placeholder="Misal: Rest Area KM 125" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Unggah Foto Referensi Barang (Minimal 1 Foto) *</label>
+                    <input type="file" id="lFoto" class="form-input" accept="image/*" multiple required>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Pemilik (Sesuai KTP) *</label>
+                        <input type="text" id="lPemilik" class="form-input" placeholder="Nama Lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp Aktif *</label>
+                        <input type="text" id="lWA" class="form-input" placeholder="08123456789" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi Rahasia & Ciri Khusus *</label>
+                    <textarea id="lDeskripsi" class="form-input" style="height: 70px;" placeholder="Sebutkan ciri khusus rahasia..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-glass-red" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
+                    <i data-lucide="send"></i> Terbitkan Laporan Kehilangan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: POPUP DETAIL BARANG -->
+    <div class="modal-overlay" id="modalDetailBarang">
+        <div class="modal-glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="dStatusBadge" class="type-badge found">DITEMUKAN</span>
+                <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="closeModal('modalDetailBarang')"><i data-lucide="x"></i></button>
+            </div>
+
+            <div style="width: 100%; height: 260px; border-radius: var(--radius-md); overflow: hidden; background: #000; position: relative; border: 1px solid var(--glass-border);">
+                <img id="dMainImg" style="width: 100%; height: 100%; object-fit: contain;" src="" alt="Main Image">
+            </div>
+
+            <h3 id="dTitle" style="font-size: 1.2rem; color: var(--text-main);">Nama Barang</h3>
+
+            <div style="background: var(--input-bg); border: 1px solid var(--glass-border); padding: 16px; border-radius: var(--radius-md); font-size: 0.82rem; display: flex; flex-direction: column; gap: 8px;">
+                <div style="font-weight: 800; color: var(--polri-gold-bright); display: flex; align-items: center; gap: 6px;">
+                    <i data-lucide="shield-check" style="width: 16px;"></i> BAP VERIFIKASI RESMI POLSEK
+                </div>
+                <div><strong>Lokasi Kejadian:</strong> <span id="dLokasi" style="color:var(--text-muted);"></span></div>
+                <div><strong>Saksi Penemu (Laporan):</strong> <span id="dPenemu" style="color:var(--text-main); font-weight:700;"></span></div>
+                <div><strong>Petugas POLRI Penerima:</strong> <span id="dPolisi" style="color:var(--accent-cyan); font-weight:800;"></span></div>
+                <div><strong>Polsek Pengelola:</strong> <span id="dPolsek" style="color:var(--accent-cyan); font-weight:800;"></span></div>
+            </div>
+
+            <div class="form-group">
+                <label>Deskripsi & Ciri-Ciri Khusus:</label>
+                <p id="dDeskripsi" style="font-size: 0.85rem; color: var(--text-main); line-height: 1.5; background: var(--input-bg); padding:12px; border-radius:var(--radius-md); border:1px solid var(--glass-border);"></p>
+            </div>
+
+            <a id="dBtnCall" href="#" target="_blank" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: white; padding: 14px; border-radius: var(--radius-md); border: none; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;">
+                <i data-lucide="message-circle"></i> Hubungi Kantor Polsek & Klaim Barang
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>BarangCari x POLRI Presisi</h3>
+                <p>Inovasi platform penemuan barang berbasis integritas, empati, dan gotong royong digital sesuai pengamalan Sila ke-2 dan Sila ke-5 Pancasila.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--polri-gold); margin-bottom: 12px; font-size: 0.9rem;">Layanan Presisi</h4>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Panggilan Darurat: 110</p>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Polda Jawa Barat / Polrestabes Bandung</p>
+            </div>
+            <div>
+                <h4 style="color: var(--polri-gold); margin-bottom: 12px; font-size: 0.9rem;">Pengembang Projek</h4>
+                <span style="background: rgba(255,255,255,0.05); padding:6px 12px; border-radius:20px; font-size:0.75rem;">Kleon Alfeus Effendi — SMA Talenta</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ENGINE -->
     <script>
-        // 20 DATA BARANG (10 DITEMUKAN & 10 HILANG)
-        const itemsData = [
-            // DITEMUKAN (1-10)
-            { id: 1, type: 'found', title: 'Kunci Motor Honda + Gantungan', location: 'Kantin Sekolah', time: '10.15 WIB', image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=500&q=80', blurImage: false, question: 'Apa warna stiker gantungan kuncinya?' },
-            { id: 2, type: 'found', title: 'Botol Tupperware Hitam', location: 'Perpustakaan Lt. 2', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&q=80', blurImage: false, question: 'Ada stiker nama apa di bawah botol?' },
-            { id: 3, type: 'found', title: 'Dompet Kulit Cokelat (Fitur Buram)', location: 'Pos Satpam', time: '3 hari lalu', image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&q=80', blurImage: true, question: 'Sebutkan jumlah uang/jenis kartu di dalamnya.' },
-            { id: 4, type: 'found', title: 'AirPods Pro Case Putih', location: 'Laboratorium Bahasa', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=500&q=80', blurImage: false, question: 'Ada goresan atau stiker di bagian mana?' },
-            { id: 5, type: 'found', title: 'Jaket Hoodie Hitam Polos', location: 'Lap. Basket', time: 'Hari ini', image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80', blurImage: false, question: 'Merek dan ukuran hoodienya apa?' },
-            { id: 6, type: 'found', title: 'Kalkulator Ilmiah Casio', location: 'Ruang Kelas 11-A', time: '2 hari lalu', image: 'https://images.unsplash.com/photo-1611125832047-1d7ad1e8e48d?w=500&q=80', blurImage: false, question: 'Apakah ada nama terukir di belakangnya?' },
-            { id: 7, type: 'found', title: 'Flashdisk Sandisk 32GB', location: 'Lab Komputer 2', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?w=500&q=80', blurImage: false, question: 'Sebutkan nama salah satu folder di dalamnya.' },
-            { id: 8, type: 'found', title: 'Topi Snapback Merah', location: 'Tribun Lapangan', time: 'Hari ini', image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&q=80', blurImage: false, question: 'Apa tulisan logo di bagian depan topi?' },
-            { id: 9, type: 'found', title: 'Payung Lipat Biru', location: 'Koridor Utama', time: '4 hari lalu', image: 'https://images.unsplash.com/photo-1517479149777-5f3b7771d4fa?w=500&q=80', blurImage: false, question: 'Apakah ada bagian pegangan yang rusak?' },
-            { id: 10, type: 'found', title: 'Jam Tangan Digital Hitam', location: 'Toilet Siswa Pria', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80', blurImage: false, question: 'Merek jam tangan tersebut apa?' },
+        let map;
+        let mapMarkers = [];
+        let isDarkMode = true;
+        let currentFeedTab = 'all';
 
-            // DICARI HILANG (11-20)
-            { id: 11, type: 'lost', title: 'Kacamata Frame Hitam', location: 'Area Lab Komputer', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=500&q=80', blurImage: false, question: 'Sebutkan warna kotak kacamatanya.' },
-            { id: 12, type: 'lost', title: 'Buku Catatan Matematika', location: 'Ruang Kelas 11-A', time: 'Hari ini', image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&q=80', blurImage: false, question: 'Nama lengkap di halaman depan?' },
-            { id: 13, type: 'lost', title: 'Kunci Rumah Gantungan Boneka', location: 'Parkiran Sepeda Motor', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=500&q=80', blurImage: false, question: 'Boneka karakter apa?' },
-            { id: 14, type: 'lost', title: 'Mukena Putih dalam Tas Kecil', location: 'Musholla Sekolah', time: '3 hari lalu', image: 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=500&q=80', blurImage: false, question: 'Warna motif tas kecil mukenanya?' },
-            { id: 15, type: 'lost', title: 'Kartu Pelajar & E-Money', location: 'Area Kantin / Gazebo', time: 'Hari ini', image: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=500&q=80', blurImage: false, question: 'Atas nama siapa kartu pelajar tersebut?' },
-            { id: 16, type: 'lost', title: 'Sepatu Olahraga Specs Ukuran 42', location: 'Ruang Ganti Olahraga', time: '2 hari lalu', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80', blurImage: false, question: 'Kombinasi warna sepatu tersebut?' },
-            { id: 17, type: 'lost', title: 'Tempat Pensil Kain Grey', location: 'Perpustakaan', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1585336261026-8f57857820f6?w=500&q=80', blurImage: false, question: 'Sebutkan pulpen/alat tulis di dalamnya.' },
-            { id: 18, type: 'lost', title: 'Powerbank Anker 10000mAh', location: 'Aula Sekolah', time: 'Hari ini', image: 'https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=500&q=80', blurImage: false, question: 'Warna kabel pengisi daya yang terpasang?' },
-            { id: 19, type: 'lost', title: 'Charger HP Type-C Hitam', location: 'Ruang OSIS', time: '4 hari lalu', image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&q=80', blurImage: false, question: 'Ada tanda khusus isolasi di kabelnya?' },
-            { id: 20, type: 'lost', title: 'Helm NHK Hitam Doff', location: 'Parkiran Luar Gerbang', time: 'Kemarin', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=500&q=80', blurImage: false, question: 'Warna kaca visor helm tersebut?' }
+        // DATABASE GENERATOR 20 WILAYAH & 200+ KANTOR POLISI
+        const cityRegions = {
+            'bdg': { name: 'Kab. Bandung & Margaasih', coords: [-6.9385, 107.5512] },
+            'cmh': { name: 'Kota Cimahi', coords: [-6.8732, 107.5421] },
+            'bdg-kota': { name: 'Kota Bandung', coords: [-6.9147, 107.6098] },
+            'jkt-pusat': { name: 'Jakarta Pusat', coords: [-6.1805, 106.8284] },
+            'jkt-selatan': { name: 'Jakarta Selatan', coords: [-6.2615, 106.8106] },
+            'jkt-timur': { name: 'Jakarta Timur', coords: [-6.2250, 106.9004] },
+            'jkt-barat': { name: 'Jakarta Barat', coords: [-6.1683, 106.7588] },
+            'jkt-utara': { name: 'Jakarta Utara', coords: [-6.1214, 106.8837] },
+            'bgr': { name: 'Kota & Kab. Bogor', coords: [-6.5971, 106.7996] },
+            'dpk': { name: 'Kota Depok', coords: [-6.4025, 106.7942] },
+            'tng': { name: 'Kota Tangerang', coords: [-6.1783, 106.6319] },
+            'bks': { name: 'Kota Bekasi', coords: [-6.2383, 106.9756] },
+            'smg': { name: 'Kota Semarang', coords: [-6.9667, 110.4167] },
+            'sby': { name: 'Kota Surabaya', coords: [-7.2575, 112.7521] },
+            'mlg': { name: 'Kota Malang', coords: [-7.9666, 112.6326] },
+            'ygk': { name: 'D.I. Yogyakarta', coords: [-7.7956, 110.3695] },
+            'dps': { name: 'Kota Denpasar Bali', coords: [-8.6705, 115.2126] },
+            'mdn': { name: 'Kota Medan', coords: [3.5952, 98.6722] },
+            'plb': { name: 'Kota Palembang', coords: [-2.9761, 104.7754] },
+            'mks': { name: 'Kota Makassar', coords: [-5.1477, 119.4327] }
+        };
+
+        const sectors = ['Pusat', 'Utara', 'Selatan', 'Timur', 'Barat', 'Bandara', 'Pelabuhan', 'Kawasan Industri', 'Kecamatan Utama', 'Metro Sektor'];
+
+        Object.keys(cityRegions).forEach(key => {
+            const reg = cityRegions[key];
+            reg.stations = [];
+            sectors.forEach((sec, idx) => {
+                const latOffset = (Math.random() - 0.5) * 0.08;
+                const lngOffset = (Math.random() - 0.5) * 0.08;
+                reg.stations.push({
+                    name: idx === 0 ? `Polres Metro ${reg.name}` : `Polsek ${reg.name.split(' ')[0]} ${sec}`,
+                    coords: [reg.coords[0] + latOffset, reg.coords[1] + lngOffset],
+                    addr: `Jl. Utama ${sec} No. ${idx * 12 + 5}, ${reg.name}`
+                });
+            });
+        });
+
+        // EKSPLISIT DATABASE: 20+ BARANG TERDAFTAR LENGKAP
+        const itemsData = [
+            { id: 1, type: 'found', title: 'Dompet Cokelat Eiger & STNK Honda', location: 'Jl. Raya Nanjung, Margaasih', station: 'Polsek Margaasih', finder: 'Rian Hidayat (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini 09:30', description: 'Ditemukan dompet kulit berisi STNK atas nama Budi dan kartu e-money.', images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80'] },
+            { id: 2, type: 'found', title: 'iPhone 12 Pro Max Hitam', location: 'Kawasan Kebayoran Baru', station: 'Polsek Kebayoran Baru', finder: 'Siti Aminah (Terverifikasi KTP)', officer: 'Aipda Rudi Supriyadi', phone: '628111222333', time: '3 hari lalu', description: 'Casing bening, stiker stempel di belakang. Kondisi mati.', images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'] },
+            { id: 3, type: 'found', title: 'Laptop Lenovo ThinkPad', location: 'Perpustakaan Umum Cimahi', station: 'Polres Cimahi', finder: 'Budi Santoso (Terverifikasi KTP)', officer: 'Iptu Bambang Wiyono', phone: '6289876543210', time: '2 hari lalu', description: 'Tas warna abu-abu charger original ada di dalam.', images: ['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80'] },
+            { id: 4, type: 'found', title: 'Kunci Remote Smartkey Honda Vario', location: 'Depan Alfamart Nanjung', station: 'Polsek Margaasih', finder: 'Andi Wijaya (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Kemarin', description: 'Gantungan kayu dengan tombol alarm remote.', images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80'] },
+            { id: 5, type: 'found', title: 'Helm NHK Fullface Merah Glos', location: 'Parkiran Pasar Holis', station: 'Polsek Bandung Kulon', finder: 'Dedi Kurnia (Terverifikasi KTP)', officer: 'Bripda Agus Pramono', phone: '6282111223344', time: 'Hari ini', description: 'Visor bening ada sedikit goresan di bagian atas.', images: ['https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80'] },
+            { id: 6, type: 'found', title: 'Cincin Emas Putih 3 Gram', location: 'Taman Alun-alun Cimahi', station: 'Polres Cimahi', finder: 'Lani Marlina (Terverifikasi KTP)', officer: 'Aipda Rudi Supriyadi', phone: '6289876543210', time: 'Kemarin', description: 'Cincin polos tanpa permata di bangku taman.', images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80'] },
+            { id: 7, type: 'found', title: 'Kamera Canon EOS 1300D Lensa IS', location: 'Gazebo Lapangan Margaasih', station: 'Polsek Margaasih', finder: 'Fikri Haikal (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini', description: 'Tersimpan dalam tas hitam Sony beserta memori 32GB.', images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'] },
+            { id: 8, type: 'found', title: 'Jam Tangan G-Shock Tough Solar', location: 'Lobby BNI Holis', station: 'Polsek Bandung Kulon', finder: 'Roni Pratama (Terverifikasi KTP)', officer: 'Bripda Agus Pramono', phone: '6282111223344', time: '2 hari lalu', description: 'Strap karet hitam, fungsi digital masih hidup.', images: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80'] },
+            { id: 9, type: 'found', title: 'AirPods Pro Gen 2 Case Hijau', location: 'Coffee Shop Margaasih', station: 'Polsek Margaasih', finder: 'Gita Lestari (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini', description: 'Case karet silikon hijau army dengan karabiner.', images: ['https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80'] },
+            { id: 10, type: 'found', title: 'Sepatu Basketball Nike Size 43', location: 'GOR Ganesha Cimahi', station: 'Polres Cimahi', finder: 'Taufik Hidayat (Terverifikasi KTP)', officer: 'Iptu Bambang Wiyono', phone: '6289876543210', time: '3 hari lalu', description: 'Kombinasi warna merah putih di tribun penonton.', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'] },
+            
+            // Barang Dicari
+            { id: 11, type: 'lost', title: 'Kunci Motor Yamaha Mio Lanyard', location: 'Area Parkir Margaasih', station: 'Polsek Margaasih', finder: 'Pelapor: Ahmad Fauzi', officer: 'Penanganan SPKT Polsek', phone: '6281234567890', time: 'Kemarin 14:00', description: 'Hilang kunci motor dengan tali lanyard warna hitam.', images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80'] },
+            { id: 12, type: 'lost', title: 'HP Redmi Note 10 Pro Biru', location: 'Angkot Jurusan Cimahi', station: 'Polres Cimahi', finder: 'Pelapor: Maya Kartika', officer: 'Penanganan SPKT Polres', phone: '6289876543210', time: 'Hari ini 08:00', description: 'Casing warna biru navy ada stiker stempel kampus.', images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'] },
+            { id: 13, type: 'lost', title: 'Dompet Pria Eiger Hitam BPKB', location: 'Pasar Holis Bandung', station: 'Polsek Bandung Kulon', finder: 'Pelapor: Hendra Suherman', officer: 'Penanganan SPKT Polsek', phone: '6282111223344', time: 'Kemarin', description: 'Berisi KTP atas nama Hendra beserta SIM A & C.', images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80'] },
+            { id: 14, type: 'lost', title: 'Tas Laptop Asus ROG Hitam', location: 'Stasiun Kereta Cimahi', station: 'Polres Cimahi', finder: 'Pelapor: Kevin Sanjaya', officer: 'Penanganan SPKT Polres', phone: '6289876543210', time: '3 hari lalu', description: 'Ketinggalan di ruang tunggu peron 2 beserta charger.', images: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80'] },
+            { id: 15, type: 'lost', title: 'Kamera Fujifilm X-T20 Silver', location: 'Kafenya Margaasih', station: 'Polsek Margaasih', finder: 'Pelapor: Nadia Utami', officer: 'Penanganan SPKT Polsek', phone: '6281234567890', time: 'Hari ini', description: 'Body silver strap kulit cokelat tua terlepas di meja.', images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'] }
         ];
 
-        let currentTab = 'found';
-        let selectedItemId = 1;
+        // LOG ENGINE REALTIME
+        const logs = [
+            "BAP Verified: Dompet Cokelat diterima oleh Bripka Heri Setiawan [Polsek Margaasih]",
+            "AI Lens Scan matched query [Kamera Canon] with Item ID #7",
+            "Pelapor Maya Kartika melapor kehilangan Redmi Note 10 Pro [Polres Cimahi]",
+            "Security Audit: KTP Saksi Rian Hidayat terenkripsi dalam sistem BAP"
+        ];
 
-        const itemsGrid = document.getElementById('itemsGrid');
-        const detailPanel = document.getElementById('detailPanel');
-        const searchInput = document.getElementById('searchInput');
-
-        function renderDashboard() {
-            itemsGrid.innerHTML = '';
-            
-            const filtered = itemsData.filter(item => 
-                item.type === currentTab && 
-                (item.title.toLowerCase().includes(searchInput.value.toLowerCase()) || 
-                 item.location.toLowerCase().includes(searchInput.value.toLowerCase()))
-            );
-
-            if (filtered.length === 0) {
-                itemsGrid.innerHTML = '<p style="font-size:0.85rem; color: var(--text-muted); grid-column: 1/-1; text-align:center; padding:20px;">Tidak ada barang yang cocok.</p>';
-                detailPanel.innerHTML = '<p style="font-size:0.85rem; color: var(--text-muted);">Pilih barang untuk melihat detail.</p>';
-                return;
-            }
-
-            filtered.forEach(item => {
-                const card = document.createElement('div');
-                card.className = `item-card ${item.id === selectedItemId ? 'selected' : ''}`;
-                card.onclick = () => { 
-                    selectedItemId = item.id; 
-                    renderDashboard(); 
-                    // Jika di layar HP, langsung buka modal verifikasi saat diklik
-                    if (window.innerWidth <= 768) {
-                        openModal(item);
-                    }
-                };
-
-                card.innerHTML = `
-                    <div class="item-img-box">
-                        <img src="${item.image}" class="item-img ${item.blurImage ? 'blurred' : ''}" loading="lazy">
-                    </div>
-                    <div class="item-card-content">
-                        <span class="status-pill ${item.type}">${item.type === 'found' ? 'Ditemukan' : 'Hilang'}</span>
-                        <div class="item-card-title">${item.title}</div>
-                        <div class="item-card-sub"><i data-lucide="map-pin" style="width:12px;"></i> ${item.location}</div>
-                    </div>
-                `;
-                itemsGrid.appendChild(card);
+        function populateCityDropdown() {
+            const select = document.getElementById('citySelect');
+            select.innerHTML = '';
+            Object.keys(cityRegions).forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = `${cityRegions[key].name} (10 Kantor Polisi)`;
+                select.appendChild(opt);
             });
+        }
 
-            // Update Panel Detail Desktop
-            const activeItem = itemsData.find(i => i.id === selectedItemId) || filtered[0];
-            if (activeItem) {
-                detailPanel.innerHTML = `
-                    <div class="detail-img-wrapper">
-                        <img src="${activeItem.image}" class="${activeItem.blurImage ? 'blurred' : ''}">
-                    </div>
-                    <div>
-                        <span class="status-pill ${activeItem.type}">${activeItem.type === 'found' ? 'Ditemukan' : 'Hilang'}</span>
-                        <h3 style="font-size: 1rem; margin-top: 6px;">${activeItem.title}</h3>
-                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Diposting ${activeItem.time}</p>
-                    </div>
-                    <div style="font-size: 0.8rem; color: var(--text-muted);">
-                        <strong>Lokasi:</strong> ${activeItem.location}
-                    </div>
-                    <button class="btn-action" onclick="openModalById(${activeItem.id})">
-                        <i data-lucide="shield-check" style="width: 16px;"></i> ${activeItem.type === 'found' ? 'Klaim Barang Ini' : 'Laporkan Penemuan'}
-                    </button>
-                `;
+        // GOOGLE LENS ENGINE FUNCTIONS
+        function processHomeLensImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                const previewCard = document.getElementById('lensPreviewCard');
+                const imgPreview = document.getElementById('lensImgPreview');
+                const statusText = document.getElementById('lensStatusText');
+
+                previewCard.style.display = 'flex';
+                reader.onload = function (e) {
+                    imgPreview.src = e.target.result;
+                    statusText.textContent = "AI Vision Scanner memindai pola gambar & mengekstrak fitur visual...";
+
+                    setTimeout(() => {
+                        statusText.textContent = "Selesai! AI Mendeteksi: [Kamera Canon / Elektronik]. Menyaring Database...";
+                        document.getElementById('homeLensInput').value = "Kamera Canon";
+                        liveFilterHome();
+                    }, 2000);
+                }
+                reader.readAsDataURL(input.files[0]);
             }
+        }
 
+        function liveFilterHome() {
+            const query = document.getElementById('homeLensInput').value.toLowerCase();
+            renderItems(query);
+            document.getElementById('barang').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function executeHomeSearch() {
+            liveFilterHome();
+        }
+
+        function renderTerminalLogs() {
+            const box = document.getElementById('terminalLogBox');
+            box.innerHTML = '';
+            logs.forEach(log => {
+                const now = new Date().toLocaleTimeString();
+                box.innerHTML += `<div class="terminal-line"><span class="terminal-time">[${now}]</span> <span>${log}</span></div>`;
+            });
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('light-theme', !isDarkMode);
+            document.getElementById('themeBtn').innerHTML = isDarkMode 
+                ? `<i data-lucide="sun" style="width:16px;"></i> Mode Terang` 
+                : `<i data-lucide="moon" style="width:16px;"></i> Mode Gelap`;
             lucide.createIcons();
         }
 
-        function openModalById(id) {
-            const item = itemsData.find(i => i.id === id);
-            if (item) openModal(item);
+        function switchFeedTab(tabType, element) {
+            currentFeedTab = tabType;
+            document.querySelectorAll('.tab-feed-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            renderItems();
         }
 
-        function openModal(item) {
-            document.getElementById('modalQuestion').textContent = `Pertanyaan Verifikasi: "${item.question}"`;
-            document.getElementById('verifyAnswer').value = '';
-            document.getElementById('verifyModal').classList.add('active');
+        function renderItems(customQuery = '') {
+            const grid = document.getElementById('itemsGrid');
+            const searchQ = customQuery || document.getElementById('homeLensInput').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = itemsData.filter(item => {
+                const matchesTab = currentFeedTab === 'all' || item.type === currentFeedTab;
+                const matchesSearch = item.title.toLowerCase().includes(searchQ) || item.location.toLowerCase().includes(searchQ) || item.description.toLowerCase().includes(searchQ);
+                return matchesTab && matchesSearch;
+            });
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+
+                card.innerHTML = `
+                    <div class="item-img-wrapper" onclick="openDetailModalById(${item.id})">
+                        <img src="${item.images[0]}" class="item-img">
+                        <span class="type-badge ${item.type}">${item.type === 'found' ? 'Ditemukan (Aman)' : 'Dicari Hilang'}</span>
+                        <span class="verif-officer-pill"><i data-lucide="shield-check" style="width:12px;"></i> ${item.officer}</span>
+                    </div>
+                    <div class="item-card-body">
+                        <div class="item-title" onclick="openDetailModalById(${item.id})">${item.title}</div>
+                        <div class="item-meta"><i data-lucide="map-pin" style="width:12px;"></i> ${item.location}</div>
+                        <div class="sec-detail-box">
+                            <div><strong>Saksi Penemu:</strong> ${item.finder}</div>
+                            <div><strong>Petugas Polsek:</strong> ${item.officer}</div>
+                        </div>
+                        <div style="font-size:0.75rem; color:var(--accent-cyan); font-weight:800; margin-top:4px;">${item.station}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
         }
 
-        // Tab Logic (Desktop & Mobile)
-        function switchTab(type) {
-            currentTab = type;
-            document.getElementById('tabFound').classList.toggle('active', type === 'found');
-            document.getElementById('tabLost').classList.toggle('active', type === 'lost');
-            document.getElementById('mTabFound').classList.toggle('active', type === 'found');
-            document.getElementById('mTabLost').classList.toggle('active', type === 'lost');
-            renderDashboard();
-        }
-
-        document.getElementById('tabFound').onclick = () => switchTab('found');
-        document.getElementById('tabLost').onclick = () => switchTab('lost');
-        document.getElementById('mTabFound').onclick = () => switchTab('found');
-        document.getElementById('mTabLost').onclick = () => switchTab('lost');
-
-        searchInput.oninput = renderDashboard;
-
-        document.getElementById('btnSubmitClaim').onclick = function() {
-            if (document.getElementById('verifyAnswer').value.trim() === '') {
-                alert('Mohon isi jawaban verifikasi!');
-                return;
+        function markSlotUploaded(input) {
+            if(input.files && input.files[0]) {
+                input.parentElement.style.borderColor = 'var(--success-green)';
+                input.parentElement.style.background = 'rgba(16, 185, 129, 0.1)';
             }
-            document.getElementById('verifyModal').classList.remove('active');
-            alert('Klaim/Laporan telah terkirim!');
-        };
+        }
+
+        function initMap() {
+            map = L.map('policeMap').setView(cityRegions['bdg'].coords, 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+            updateMapRegion('bdg');
+        }
+
+        function changeCityRegion() {
+            const selectedKey = document.getElementById('citySelect').value;
+            updateMapRegion(selectedKey);
+        }
+
+        function updateMapRegion(regionKey) {
+            const region = cityRegions[regionKey];
+            map.flyTo(region.coords, 11);
+
+            mapMarkers.forEach(m => map.removeLayer(m));
+            mapMarkers = [];
+
+            const sidebar = document.getElementById('stationListSidebar');
+            sidebar.innerHTML = `<h4 style="font-size:0.85rem; color:var(--text-main);">10 Polsek/Polres Wilayah ${region.name}:</h4>`;
+
+            region.stations.forEach(st => {
+                const marker = L.marker(st.coords).addTo(map).bindPopup(`<b>${st.name}</b><br>${st.addr}`);
+                mapMarkers.push(marker);
+
+                const item = document.createElement('div');
+                item.className = 'station-card';
+                item.onclick = () => { map.flyTo(st.coords, 14); marker.openPopup(); };
+                item.innerHTML = `
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--text-main);">${st.name}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">${st.addr}</div>
+                `;
+                sidebar.appendChild(item);
+            });
+        }
+
+        function openDetailModalById(id) {
+            const item = itemsData.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('dStatusBadge').textContent = item.type === 'found' ? 'DITEMUKAN (AMAN)' : 'DICARI HILANG';
+            document.getElementById('dTitle').textContent = item.title;
+            document.getElementById('dLokasi').textContent = item.location;
+            document.getElementById('dPenemu').textContent = item.finder;
+            document.getElementById('dPolisi').textContent = item.officer;
+            document.getElementById('dPolsek').textContent = item.station;
+            document.getElementById('dDeskripsi').textContent = item.description;
+            document.getElementById('dMainImg').src = item.images[0];
+            openModal('modalDetailBarang');
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function handleFormSubmit(e, type) {
+            e.preventDefault();
+            alert('Laporan Sukses Diterbitkan & Diverifikasi dalam Sistem POLRI!');
+            closeModal(type === 'found' ? 'modalPenemu' : 'modalPencari');
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderDashboard();
+            populateCityDropdown();
+            lucide.createIcons();
+            renderItems();
+            initMap();
+            renderTerminalLogs();
         });
     </script>
 </body>
