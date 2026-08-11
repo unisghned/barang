@@ -229,7 +229,6 @@
 
         .btn-lens-search:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 180, 216, 0.5); }
 
-        /* AI Camera Scanner Overlay Modal */
         .lens-preview-card {
             background: var(--glass-card); border: 1px dashed var(--accent-cyan);
             border-radius: var(--radius-lg); padding: 20px; margin-top: 16px;
@@ -256,7 +255,6 @@
             100% { top: 0%; }
         }
 
-        /* QUICK STATS DASHBOARD BAR */
         .quick-stats-row {
             display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; z-index: 10;
         }
@@ -269,13 +267,11 @@
 
         .stat-number { font-size: 1.2rem; font-weight: 800; color: var(--polri-gold-bright); }
 
-        /* --- SECTION BASE LAYOUT --- */
         .section { padding: 60px 32px; max-width: 1280px; margin: 0 auto; width: 100%; }
         .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
         .section-title { font-size: 1.6rem; font-weight: 800; color: var(--text-main); }
         .section-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
 
-        /* --- MAP RADAR STATIONS (20 WILAYAH / 200 POLSEK) --- */
         .city-select-box {
             background: var(--glass-card); border: 1px solid var(--glass-border);
             padding: 8px 16px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px;
@@ -295,7 +291,6 @@
         .station-card { background: var(--input-bg); border: 1px solid var(--glass-border); padding: 14px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
         .station-card:hover { background: rgba(0, 180, 216, 0.1); border-color: var(--accent-cyan); transform: translateX(4px); }
 
-        /* --- FEED GALERI BARANG GRID --- */
         .tab-feed-container { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
         .tab-feed-btn { padding: 10px 22px; border-radius: 30px; font-size: 0.82rem; font-weight: 700; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-muted); cursor: pointer; transition: var(--transition); }
         .tab-feed-btn.active { background: var(--accent-cyan); color: white; border-color: var(--accent-cyan); box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3); }
@@ -320,7 +315,6 @@
 
         .sec-detail-box { background: rgba(255,255,255,0.03); border: 1px dashed var(--glass-border); padding: 10px; border-radius: 10px; font-size: 0.75rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
 
-        /* LIVE SYSTEM LOG TERMINAL WIDGET */
         .terminal-log-box {
             background: #02050e; border: 1px solid var(--glass-border);
             border-radius: var(--radius-lg); padding: 20px; font-family: 'JetBrains Mono', monospace;
@@ -331,23 +325,21 @@
         .terminal-line { display: flex; gap: 10px; }
         .terminal-time { color: var(--polri-gold-bright); }
 
-        /* --- MODAL DIALOGS --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(12px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: var(--transition); z-index: 2000; padding: 20px; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-glass-card { background: var(--modal-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); width: 100%; max-width: 660px; max-height: 92vh; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
 
         .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-main); }
         .form-input { background: var(--input-bg); border: 1px solid var(--glass-border); padding: 10px 14px; border-radius: var(--radius-md); color: var(--text-main); outline: none; font-size: 0.85rem; }
         .form-input:focus { border-color: var(--accent-cyan); }
 
-        /* MEDIA SLOTS GRID */
         .upload-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
         .upload-slot-card { background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--glass-border); border-radius: var(--radius-md); padding: 12px; text-align: center; cursor: pointer; transition: var(--transition); }
         .upload-slot-card:hover { border-color: var(--accent-cyan); background: rgba(0, 180, 216, 0.05); }
 
-        /* FOOTER */
         footer { background: rgba(2, 5, 14, 0.95); border-top: 1px solid var(--glass-border); padding: 60px 32px 30px; margin-top: 60px; }
         .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
         .footer-brand h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; color: white; }
@@ -358,14 +350,13 @@
             .hero-title { font-size: 2.2rem; }
             .lens-search-bar { flex-direction: column; border-radius: var(--radius-lg); padding: 16px; }
             .map-glass-wrapper { grid-template-columns: 1fr; }
-            .form-grid-2 { grid-template-columns: 1fr; }
+            .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
             #policeMap { height: 300px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Emergency POLRI Bar -->
     <div class="top-polri-bar">
         <div class="polri-badge">
             <i data-lucide="shield-check"></i> PRESISI POLRI — SUPER APP INTEGRASI LINTAS POLSEK
@@ -375,7 +366,6 @@
         </a>
     </div>
 
-    <!-- Glass Navbar -->
     <nav class="navbar">
         <a href="#home" class="logo">
             <i data-lucide="shield-check" class="logo-icon"></i>
@@ -395,7 +385,6 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION WITH GOOGLE LENS SEARCH ENGINE AT HOME -->
     <section class="hero-fullscreen" id="home">
         <div class="hero-badge-pill">
             <i data-lucide="cpu" style="width:14px;"></i> ENGINE AI VISION SCANNER (LENS DETECTOR) AT HOME
@@ -409,7 +398,6 @@
             Cukup ambil foto atau unggah gambar barang milikmu di halaman utama ini. AI Google Lens Detector akan memindai merk, model, dan ciri khusus secara otomatis untuk mencari di 200+ Polsek se-Indonesia.
         </p>
 
-        <!-- GOOGLE LENS STYLE SEARCH ENGINE ON HOME -->
         <div class="lens-search-box-container">
             <div class="lens-search-bar">
                 <i data-lucide="search" style="color: var(--text-muted); width: 22px;"></i>
@@ -427,7 +415,6 @@
                 </button>
             </div>
 
-            <!-- Lens Preview AI Processing Box -->
             <div class="lens-preview-card" id="lensPreviewCard">
                 <div class="scanning-viewfinder">
                     <img id="lensImgPreview" style="width:100%; height:100%; object-fit:cover;" src="" alt="Lens Input">
@@ -439,11 +426,10 @@
             </div>
         </div>
 
-        <!-- Quick Stats Dashboard Bar -->
         <div class="quick-stats-row">
             <div class="stat-pill-card">
                 <i data-lucide="shield-check" style="color: var(--success-green);"></i>
-                <div>Barang Terverifikasi: <span class="stat-number">20+</span></div>
+                <div>Barang Terverifikasi: <span class="stat-number">30+</span></div>
             </div>
             <div class="stat-pill-card">
                 <i data-lucide="building-2" style="color: var(--accent-cyan);"></i>
@@ -456,7 +442,6 @@
         </div>
     </section>
 
-    <!-- SECTION PETA RADAR -->
     <section class="section" id="peta">
         <div class="section-header">
             <div>
@@ -476,7 +461,6 @@
         </div>
     </section>
 
-    <!-- SECTION FEED GALERI BARANG -->
     <section class="section" id="barang">
         <div class="section-header">
             <div>
@@ -494,7 +478,6 @@
         <div class="items-grid" id="itemsGrid"></div>
     </section>
 
-    <!-- LIVE SYSTEM TERMINAL LOG SECTION -->
     <section class="section">
         <div class="section-header">
             <div>
@@ -519,6 +502,25 @@
             </div>
 
             <form onsubmit="handleFormSubmit(event, 'found')" style="display:flex; flex-direction:column; gap:14px;">
+                
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 12px; border-radius: var(--radius-md);">
+                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--polri-gold-bright); display: block; margin-bottom: 8px;">1. Data Identitas Penemu (e-KTP)</span>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Nama Lengkap (e-KTP) *</label>
+                            <input type="text" id="fPenemuNama" class="form-input" placeholder="Sesuai e-KTP" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Lahir *</label>
+                            <input type="date" id="fPenemuTglLahir" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kota/Kab. (e-KTP) *</label>
+                            <input type="text" id="fPenemuKota" class="form-input" placeholder="Kota Domisili" required>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label>Nama Barang *</label>
@@ -535,35 +537,35 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Unggah Media Visual Lengkap (Depan, Belakang, & Video) *</label>
-                    <div class="upload-slots-grid">
-                        <div class="upload-slot-card" onclick="document.getElementById('fFotoDepan').click()">
-                            <i data-lucide="image" style="width:20px; color:var(--accent-cyan);"></i>
-                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Depan *</div>
-                            <input type="file" id="fFotoDepan" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
-                        </div>
-                        <div class="upload-slot-card" onclick="document.getElementById('fFotoBelakang').click()">
-                            <i data-lucide="image" style="width:20px; color:var(--accent-cyan);"></i>
-                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Belakang *</div>
-                            <input type="file" id="fFotoBelakang" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
-                        </div>
-                        <div class="upload-slot-card" onclick="document.getElementById('fVideo').click()">
-                            <i data-lucide="video" style="width:20px; color:var(--polri-gold);"></i>
-                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Video Kondisi *</div>
-                            <input type="file" id="fVideo" hidden accept="video/*" onchange="markSlotUploaded(this)" required>
-                        </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Spesifik Titik Lokasi Ditemukan *</label>
+                        <input type="text" id="fLokasiSpesifik" class="form-input" placeholder="Misal: Rest Area KM 125 Margaasih" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rentang Jam Penemuan *</label>
+                        <input type="text" id="fRentangWaktu" class="form-input" placeholder="Misal: Sekitar jam 10.00 - 13.00 WIB" required>
                     </div>
                 </div>
 
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label>Nama Lengkap Saksi Penemu *</label>
-                        <input type="text" id="fPenemuNama" class="form-input" placeholder="Sesuai KTP" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Foto KTP Penemu (Dokumen Rahasia) *</label>
-                        <input type="file" id="fPenemuKTP" class="form-input" accept="image/*" required>
+                <div style="background: rgba(0, 180, 216, 0.05); border: 1px dashed var(--accent-cyan); padding: 12px; border-radius: var(--radius-md);">
+                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--accent-cyan); display: block; margin-bottom: 6px;">2. Dokumentasi Komparasi Kondisi Barang</span>
+                    <div class="upload-slots-grid">
+                        <div class="upload-slot-card" onclick="document.getElementById('fFotoSaatDitemukan').click()">
+                            <i data-lucide="camera" style="width:20px; color:var(--accent-cyan);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Saat Ditemukan *</div>
+                            <input type="file" id="fFotoSaatDitemukan" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
+                        </div>
+                        <div class="upload-slot-card" onclick="document.getElementById('fFotoSaatDiPolsek').click()">
+                            <i data-lucide="building-2" style="width:20px; color:var(--polri-gold);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto Saat di Polsek *</div>
+                            <input type="file" id="fFotoSaatDiPolsek" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
+                        </div>
+                        <div class="upload-slot-card" onclick="document.getElementById('fFotoKTP').click()">
+                            <i data-lucide="file-badge" style="width:20px; color:var(--success-green);"></i>
+                            <div style="font-size:0.7rem; margin-top:4px; font-weight:700;">Foto e-KTP Penemu *</div>
+                            <input type="file" id="fFotoKTP" hidden accept="image/*" onchange="markSlotUploaded(this)" required>
+                        </div>
                     </div>
                 </div>
 
@@ -609,26 +611,29 @@
             </div>
 
             <form onsubmit="handleFormSubmit(event, 'lost')" style="display:flex; flex-direction:column; gap:14px;">
+                
+                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 12px; border-radius: var(--radius-md);">
+                    <span style="font-size: 0.78rem; font-weight: 800; color: var(--danger-red); display: block; margin-bottom: 8px;">1. Data Identitas Pemilik (e-KTP)</span>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label>Nama Lengkap (e-KTP) *</label>
+                            <input type="text" id="lPemilik" class="form-input" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Lahir *</label>
+                            <input type="date" id="lPemilikTglLahir" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kota Domisili (e-KTP) *</label>
+                            <input type="text" id="lPemilikKota" class="form-input" placeholder="Kota Sesuai KTP" required>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label>Nama Barang Hilang *</label>
                         <input type="text" id="lNama" class="form-input" placeholder="Misal: HP Samsung S21 Hitam" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Perkiraan Lokasi Terlihat *</label>
-                        <input type="text" id="lLokasi" class="form-input" placeholder="Misal: Rest Area KM 125" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Unggah Foto Referensi Barang (Minimal 1 Foto) *</label>
-                    <input type="file" id="lFoto" class="form-input" accept="image/*" multiple required>
-                </div>
-
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label>Nama Pemilik (Sesuai KTP) *</label>
-                        <input type="text" id="lPemilik" class="form-input" placeholder="Nama Lengkap" required>
                     </div>
                     <div class="form-group">
                         <label>Nomor WhatsApp Aktif *</label>
@@ -636,9 +641,25 @@
                     </div>
                 </div>
 
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Spesifik Titik Terakhir Terlihat *</label>
+                        <input type="text" id="lLokasi" class="form-input" placeholder="Misal: Area Rest Area KM 125" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Perkiraan Rentang Jam Hilang *</label>
+                        <input type="text" id="lRentangWaktu" class="form-input" placeholder="Misal: Sekitar jam 10.00 - 13.00 WIB" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Unggah Foto Referensi Barang (Minimal 1 Foto) *</label>
+                    <input type="file" id="lFoto" class="form-input" accept="image/*" required>
+                </div>
+
                 <div class="form-group">
                     <label>Deskripsi Rahasia & Ciri Khusus *</label>
-                    <textarea id="lDeskripsi" class="form-input" style="height: 70px;" placeholder="Sebutkan ciri khusus rahasia..." required></textarea>
+                    <textarea id="lDeskripsi" class="form-input" style="height: 70px;" placeholder="Sebutkan ciri khusus rahasia yang hanya diketahui pemilik..." required></textarea>
                 </div>
 
                 <button type="submit" class="btn-glass-red" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
@@ -648,7 +669,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: POPUP DETAIL BARANG -->
+    <!-- MODAL 3: POPUP DETAIL BARANG KOMPARASI -->
     <div class="modal-overlay" id="modalDetailBarang">
         <div class="modal-glass-card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -656,8 +677,19 @@
                 <button style="background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="closeModal('modalDetailBarang')"><i data-lucide="x"></i></button>
             </div>
 
-            <div style="width: 100%; height: 260px; border-radius: var(--radius-md); overflow: hidden; background: #000; position: relative; border: 1px solid var(--glass-border);">
-                <img id="dMainImg" style="width: 100%; height: 100%; object-fit: contain;" src="" alt="Main Image">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div style="text-align: center;">
+                    <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Saat Ditemukan:</span>
+                    <div style="width: 100%; height: 160px; border-radius: var(--radius-md); overflow: hidden; background: #000; border: 1px solid var(--glass-border); margin-top: 4px;">
+                        <img id="dMainImg" style="width: 100%; height: 100%; object-fit: contain;" src="" alt="Saat Ditemukan">
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <span style="font-size: 0.7rem; color: var(--polri-gold-bright); font-weight: 700;">Saat di Polsek (BAP):</span>
+                    <div style="width: 100%; height: 160px; border-radius: var(--radius-md); overflow: hidden; background: #000; border: 1px solid var(--glass-border); margin-top: 4px;">
+                        <img id="dPolsekImg" style="width: 100%; height: 100%; object-fit: contain;" src="" alt="Saat di Polsek">
+                    </div>
+                </div>
             </div>
 
             <h3 id="dTitle" style="font-size: 1.2rem; color: var(--text-main);">Nama Barang</h3>
@@ -666,8 +698,9 @@
                 <div style="font-weight: 800; color: var(--polri-gold-bright); display: flex; align-items: center; gap: 6px;">
                     <i data-lucide="shield-check" style="width: 16px;"></i> BAP VERIFIKASI RESMI POLSEK
                 </div>
-                <div><strong>Lokasi Kejadian:</strong> <span id="dLokasi" style="color:var(--text-muted);"></span></div>
-                <div><strong>Saksi Penemu (Laporan):</strong> <span id="dPenemu" style="color:var(--text-main); font-weight:700;"></span></div>
+                <div><strong>Lokasi Spesifik:</strong> <span id="dLokasi" style="color:var(--text-muted);"></span></div>
+                <div><strong>Rentang Jam Kejadian:</strong> <span id="dWaktuKejadian" style="color:var(--polri-gold-bright); font-weight:700;"></span></div>
+                <div><strong>Saksi Penemu (e-KTP):</strong> <span id="dPenemu" style="color:var(--text-main); font-weight:700;"></span></div>
                 <div><strong>Petugas POLRI Penerima:</strong> <span id="dPolisi" style="color:var(--accent-cyan); font-weight:800;"></span></div>
                 <div><strong>Polsek Pengelola:</strong> <span id="dPolsek" style="color:var(--accent-cyan); font-weight:800;"></span></div>
             </div>
@@ -683,7 +716,6 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <div class="footer-grid">
             <div class="footer-brand">
@@ -702,38 +734,524 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT ENGINE -->
+    <!-- FIREBASE ENGINE + REALTIME LISTENER + INSTANT UI TEMPLATE + POLICE EMAIL NOTIFIER -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Konfigurasi Kunci Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyAiVlTSDFkQhBFgEVsw1_7uM6P-kioYwss",
+            authDomain: "barangcari-6e83a.firebaseapp.com",
+            projectId: "barangcari-6e83a",
+            storageBucket: "barangcari-6e83a.firebasestorage.app",
+            messagingSenderId: "297791412708",
+            appId: "1:297791412708:web:c70f7ed769da17b1008ff1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Kompresi Gambar Diperketat (Max 400px, Kualitas 0.4 agar jauh di bawah 1MB)
+        function compressAndConvertToBase64(file, maxWidth = 400, quality = 0.4) {
+            return new Promise((resolve) => {
+                if (!file) return resolve("");
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve("");
+                };
+                reader.onerror = () => resolve("");
+            });
+        }
+
+        // ==========================================
+        // TEMPLATE GENERATOR UTAMA UNTUK DOKUMEN BARANG
+        // ==========================================
+        function createItemTemplate(rawData, type) {
+            const placeholderImg = 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80';
+            
+            if (type === 'found') {
+                const img1 = rawData.photoFound || placeholderImg;
+                const img2 = rawData.photoPolsek || img1;
+                return {
+                    id: rawData.id || `found-${Date.now()}`,
+                    type: 'found',
+                    title: rawData.title || 'Barang Ditemukan',
+                    category: rawData.category || 'Elektronik',
+                    location: rawData.location || 'Lokasi Penemuan',
+                    timeRange: rawData.timeRange || '10.00 - 13.00 WIB',
+                    station: rawData.station || 'Polsek Terdekat',
+                    finder: rawData.finderName ? `${rawData.finderName} (${rawData.finderCity || 'Domisili'})` : (rawData.finder || 'Penemu Anonim'),
+                    officer: rawData.officerName || rawData.officer || 'Bripka SPKT',
+                    phone: rawData.phone || '6281234567890',
+                    description: rawData.description || 'Deskripsi barang temuan.',
+                    images: [img1, img2]
+                };
+            } else {
+                const imgLoss = rawData.photoLoss || rawData.photoFound || placeholderImg;
+                return {
+                    id: rawData.id || `lost-${Date.now()}`,
+                    type: 'lost',
+                    title: rawData.title || 'Barang Hilang',
+                    category: rawData.category || 'Umum',
+                    location: rawData.location || 'Lokasi Terakhir',
+                    timeRange: rawData.timeRange || 'Rentang Jam Hilang',
+                    station: 'SPKT Polres/Polsek Terdekat',
+                    finder: rawData.ownerName ? `Pelapor: ${rawData.ownerName} (${rawData.ownerCity || 'Domisili'})` : (rawData.finder || 'Pelapor Korban'),
+                    officer: 'SPKT Kepolisian',
+                    phone: rawData.phone || '6281234567890',
+                    description: rawData.description || 'Deskripsi rahasia barang hilang.',
+                    images: [imgLoss, imgLoss]
+                };
+            }
+        }
+
+        // 1. Real-time Listener (Auto-Update saat ada data baru dari Firestore)
+        function listenToRealtimeItems() {
+            try {
+                const q = query(collection(db, "items"), orderBy("createdAt", "desc"));
+                onSnapshot(q, (snapshot) => {
+                    snapshot.docChanges().forEach((change) => {
+                        if (change.type === "added") {
+                            const data = change.doc.data();
+                            const formattedItem = createItemTemplate({ id: change.doc.id, ...data }, data.type || 'found');
+                            
+                            // Cegah duplikasi kartu
+                            const exists = window.itemsData.some(item => String(item.id) === String(formattedItem.id));
+                            if (!exists) {
+                                window.itemsData.unshift(formattedItem);
+                            }
+                        }
+                    });
+                    if (typeof window.renderItems === 'function') window.renderItems();
+                }, (err) => console.warn("Realtime sync fallback:", err));
+            } catch (e) {
+                console.warn("Firestore query fallback mode");
+            }
+        }
+
+        // 2. Kirim Email Notifikasi Laporan Barang Hilang ke Kepolisian
+        async function sendLostReportEmailToPolice(reportData) {
+            try {
+                await fetch("https://formspree.io/f/mqakvrbq", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        to: "cumabacafypdoang@gmail.com",
+                        subject: `[LAPORAN KEHILANGAN POLRI] Pelapor Mencari Barang - ${reportData.title}`,
+                        nama_pemilik: reportData.finder,
+                        no_whatsapp: reportData.phone,
+                        lokasi_terakhir: reportData.location,
+                        rentang_waktu_hilang: reportData.timeRange,
+                        deskripsi_ciri_khusus: reportData.description,
+                        message: `Laporan Kehilangan Baru! Warga atas nama ${reportData.finder} melaporkan kehilangan ${reportData.title} di area ${reportData.location} (${reportData.timeRange}). Mohon tindak lanjut SPKT setempat.`
+                    })
+                });
+            } catch (err) {
+                console.error("Gagal mengirim email notifikasi kehilangan:", err);
+            }
+        }
+
+        // 3. Handler Submit Form (INSTANT LOCAL UPDATE + FIRESTORE BACKGROUND SAVE)
+        window.handleFormSubmit = async function(e, type) {
+            e.preventDefault();
+
+            try {
+                let rawData = {};
+
+                if (type === 'found') {
+                    const fDitemukan = document.getElementById('fFotoSaatDitemukan').files[0];
+                    const fPolsek = document.getElementById('fFotoSaatDiPolsek').files[0];
+
+                    const base64Ditemukan = await compressAndConvertToBase64(fDitemukan);
+                    const base64Polsek = await compressAndConvertToBase64(fPolsek);
+
+                    rawData = {
+                        title: document.getElementById('fNama').value,
+                        category: document.getElementById('fKategori').value,
+                        location: document.getElementById('fLokasiSpesifik').value,
+                        timeRange: document.getElementById('fRentangWaktu').value,
+                        station: document.getElementById('fPolsek').value,
+                        finderName: document.getElementById('fPenemuNama').value,
+                        finderCity: document.getElementById('fPenemuKota').value,
+                        officerName: document.getElementById('fPolisiNama').value,
+                        description: document.getElementById('fDeskripsi').value,
+                        photoFound: base64Ditemukan,
+                        photoPolsek: base64Polsek
+                    };
+                } else {
+                    const fLoss = document.getElementById('lFoto').files[0];
+                    const base64Loss = await compressAndConvertToBase64(fLoss);
+
+                    rawData = {
+                        title: document.getElementById('lNama').value,
+                        location: document.getElementById('lLokasi').value,
+                        timeRange: document.getElementById('lRentangWaktu').value,
+                        ownerName: document.getElementById('lPemilik').value,
+                        ownerCity: document.getElementById('lPemilikKota').value,
+                        phone: document.getElementById('lWA').value,
+                        description: document.getElementById('lDeskripsi').value,
+                        photoLoss: base64Loss
+                    };
+                }
+
+                // 🎯 1. Format dengan Template Generator
+                const newItem = createItemTemplate(rawData, type);
+
+                // 🎯 2. PAKSA UPDATE LOKAL (Seketika Muncul di Layar Utama Tanpa Menunggu Server)
+                window.itemsData.unshift(newItem);
+
+                // 🎯 3. Reset Tab Feed ke 'Semua Barang' & Render Ulang
+                if (typeof window.switchFeedTab === 'function') {
+                    const allBtn = document.querySelectorAll('.tab-feed-btn')[0];
+                    window.switchFeedTab('all', allBtn);
+                } else if (typeof window.renderItems === 'function') {
+                    window.renderItems();
+                }
+
+                // 🎯 4. Tutup Modal, Reset Form, & Scroll ke Galeri
+                window.closeModal(type === 'found' ? 'modalPenemu' : 'modalPencari');
+                document.getElementById('barang').scrollIntoView({ behavior: 'smooth' });
+                e.target.reset();
+
+                alert(type === 'found' 
+                    ? 'BAP Penyerahan Barang Berhasil Diterbitkan! Barang langsung muncul di menu utama.' 
+                    : 'Laporan Kehilangan Berhasil Diterbitkan! Barang langsung muncul di menu utama.');
+
+                // 🎯 5. Simpan ke Firestore & Kirim Email di Background
+                addDoc(collection(db, "items"), {
+                    ...newItem,
+                    createdAt: serverTimestamp()
+                }).catch(err => console.warn("Firestore background save warning:", err));
+
+                if (type === 'lost') {
+                    sendLostReportEmailToPolice(newItem);
+                }
+
+            } catch (err) {
+                console.error("Submit Error:", err);
+                alert("Terjadi kesalahan teknis saat memproses laporan.");
+            }
+        };
+
+        // Autentikasi Anonim & Mulai Listener Realtime
+        signInAnonymously(auth).then(() => {
+            listenToRealtimeItems();
+        }).catch(err => console.warn("Firebase Auth Fallback:", err));
+    </script>
+
+    <!-- JAVASCRIPT UI & MAP ENGINE -->
     <script>
         let map;
         let mapMarkers = [];
         let isDarkMode = true;
         let currentFeedTab = 'all';
 
-        // DATABASE GENERATOR 20 WILAYAH & 200+ KANTOR POLISI
+        // 📍 30 DATA BARANG AWAL (15 DITEMUKAN & 15 DICARI)
+        window.itemsData = [
+            // ================= 15 BARANG DITEMUKAN (FOUND) =================
+            {
+                id: '1', type: 'found',
+                title: 'Dompet Cokelat Eiger & STNK Honda',
+                location: 'Jl. Raya Nanjung, Margaasih', timeRange: '10.00 - 13.00 WIB',
+                station: 'Polsek Margaasih', finder: 'Rian Hidayat (Kota Bandung)',
+                officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini',
+                description: 'Ditemukan dompet kulit cokelat berisi STNK Honda Vario, e-KTP, dan beberapa kartu e-money.',
+                images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80', 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80']
+            },
+            {
+                id: '2', type: 'found',
+                title: 'iPhone 12 Pro Max Hitam 128GB',
+                location: 'Kawasan Kebayoran Baru', timeRange: '14.30 - 16.00 WIB',
+                station: 'Polsek Kebayoran Baru', finder: 'Siti Aminah (Jakarta Selatan)',
+                officer: 'Aipda Rudi Supriyadi', phone: '628111222333', time: '3 hari lalu',
+                description: 'Casing bening transparan, ada stiker stempel kopi di bagian belakang. Kondisi baterai habis.',
+                images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80']
+            },
+            {
+                id: '3', type: 'found',
+                title: 'Laptop Lenovo ThinkPad X1 Carbon',
+                location: 'Perpustakaan Umum Cimahi', timeRange: '09.00 - 11.30 WIB',
+                station: 'Polres Cimahi', finder: 'Budi Santoso (Kota Cimahi)',
+                officer: 'Iptu Bambang Wiyono', phone: '6289876543210', time: '2 hari lalu',
+                description: 'Tertinggal di meja baca lantai 2. Di dalam tas backpack hitam polos beserta charger bawaan.',
+                images: ['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80', 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80']
+            },
+            {
+                id: '4', type: 'found',
+                title: 'Kamera Mirrorless Sony Alpha a6400',
+                location: 'Taman Bungkul, Surabaya', timeRange: '16.00 - 18.00 WIB',
+                station: 'Polsek Tegalsari', finder: 'Dewi Lestari (Surabaya)',
+                officer: 'Bripka Totok Sugierto', phone: '6281333444555', time: 'Kemarin',
+                description: 'Lensa kit 16-50mm, strap merah tulisan Sony. Ditemukan di atas bangku taman dekat air mancur.',
+                images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80']
+            },
+            {
+                id: '5', type: 'found',
+                title: 'Kunci Mobil Toyota Fortuner + Remote',
+                location: 'Parkiran Mall Paris Van Java', timeRange: '19.00 - 21.00 WIB',
+                station: 'Polsek Sukajadi', finder: 'Petugas Security PVJ',
+                officer: 'Aiptu Mulyana', phone: '628122334455', time: '1 hari lalu',
+                description: 'Kunci remote sistem smart entry dengan gantungan dompet kulit hitam bertuliskan Toyota.',
+                images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80', 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80']
+            },
+            {
+                id: '6', type: 'found',
+                title: 'Jam Tangan Seiko Prospex Automatic',
+                location: 'Stasiun Gambir, Jakarta Pusat', timeRange: '07.30 - 08.30 WIB',
+                station: 'Polsek Metro Gambir', finder: 'Aris Munandar (Jakarta Pusat)',
+                officer: 'Bripka Dede Kurnia', phone: '628567890123', time: 'Hari ini',
+                description: 'Strap rantai stainless steel, bezel warna biru-merah (Pepsi). Terjatuh di dekat peron 3.',
+                images: ['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&q=80', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&q=80']
+            },
+            {
+                id: '7', type: 'found',
+                title: 'Tas Ransel Gunung Consina 40L Biru',
+                location: 'Terminal Leuwipanjang', timeRange: '05.00 - 06.30 WIB',
+                station: 'Polsek Bojongloa Kidul', finder: 'Sopir Bus MGI',
+                officer: 'Bripka Dadan', phone: '6287711223344', time: '2 hari lalu',
+                description: 'Berisi pakaian, sepatu trekking ukuran 42, dan jaket waterproof warna merah.',
+                images: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80']
+            },
+            {
+                id: '8', type: 'found',
+                title: 'Earbuds Apple AirPods Pro Gen 2',
+                location: 'Cafe Jalan Riau, Bandung', timeRange: '13.00 - 15.00 WIB',
+                station: 'Polsek Bandung Wetan', finder: 'Barista Kopi',
+                officer: 'Aipda Sigit', phone: '6282199887766', time: 'Hari ini',
+                description: 'Ditemukan di meja outdoor. Case memakai pelindung silikon warna hijau army.',
+                images: ['https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80', 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80']
+            },
+            {
+                id: '9', type: 'found',
+                title: 'Paspor Republik Indonesia a.n. Hendra',
+                location: 'Terminal 3 Soekarno-Hatta', timeRange: '11.00 - 12.30 WIB',
+                station: 'Polres Bandara Soekarno-Hatta', finder: 'Petugas Avsec',
+                officer: 'Iptu Bayu Prasetyo', phone: '6281311223344', time: '3 hari lalu',
+                description: 'Paspor sampul hijau dalam dompet transparan beserta beberapa lembar mata uang SGD.',
+                images: ['https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80', 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80']
+            },
+            {
+                id: '10', type: 'found',
+                title: 'Sepeda Gunung Polygon Monarch 5',
+                location: 'Taman Kota Bogor', timeRange: '06.00 - 08.00 WIB',
+                station: 'Polsek Bogor Tengah', finder: 'Satpol PP Bogor',
+                officer: 'Bripka Asep Sunandar', phone: '6285211223344', time: '4 hari lalu',
+                description: 'Warna hitam kombinasi kuning. Ditemukan bersandar di dekat toilet publik tanpa rantai gembok.',
+                images: ['https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80', 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80']
+            },
+            {
+                id: '11', type: 'found',
+                title: 'Tablet Samsung Galaxy Tab S8',
+                location: 'Foodcourt Simpang Lima Semarang', timeRange: '18.30 - 20.00 WIB',
+                station: 'Polsek Semarang Selatan', finder: 'Pramusaji Resto',
+                officer: 'Bripka Slamet', phone: '6281399887711', time: 'Kemarin',
+                description: 'Lengkap dengan S-Pen warna hitam terpasang magnet di belakang. Terkunci kata sandi.',
+                images: ['https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80']
+            },
+            {
+                id: '12', type: 'found',
+                title: 'Helm Shoei Full Face Z-7 Merah',
+                location: 'Area Parkir Gasibu Bandung', timeRange: '07.00 - 09.00 WIB',
+                station: 'Polsek Cibeunying Kaler', finder: 'Juru Parkir Gasibu',
+                officer: 'Aipda Suhendar', phone: '6287822113344', time: 'Hari ini',
+                description: 'Visor dark smoke, ukuran L. Tertinggal di atas stang motor tanpa dikunci spion.',
+                images: ['https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80', 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80']
+            },
+            {
+                id: '13', type: 'found',
+                title: 'Cincin Emas Polos 24 Karat 3 Gram',
+                location: 'Jalan Malioboro Yogyakarta', timeRange: '20.00 - 22.00 WIB',
+                station: 'Polsek Danurejan', finder: 'Pedagang Kaki Lima',
+                officer: 'Bripka Joko Susilo', phone: '628122776655', time: '2 hari lalu',
+                description: 'Cincin emas wanita model polos dengan ukiran inisial "R & A" di bagian dalam bundaran.',
+                images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80', 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80']
+            },
+            {
+                id: '14', type: 'found',
+                title: 'Kucing Anggora Putih (Mata Odd-Eye)',
+                location: 'Komplek Perumahan Denpasar', timeRange: '15.00 WIB',
+                station: 'Polsek Denpasar Selatan', finder: 'Warga Komplek',
+                officer: 'Bripka Wayan Putra', phone: '6281999887766', time: 'Kemarin',
+                description: 'Kucing betina bulu lebat warna putih bersih, mata sebelah biru sebelah kuning. Kalung pita merah.',
+                images: ['https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80', 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80']
+            },
+            {
+                id: '15', type: 'found',
+                title: 'Map Dokumen BPKB & STNK Honda Jazz',
+                location: 'Jl. Urip Sumoharjo Makassar', timeRange: '11.00 - 13.00 WIB',
+                station: 'Polsek Panakkukang', finder: 'Driver Ojek Online',
+                officer: 'Aipda Daeng Mappaselleng', phone: '6285244556677', time: 'Hari ini',
+                description: 'Map cokelat tebal berisi berkas asli BPKB Honda Jazz Merah 2018 atas nama Syamsuddin.',
+                images: ['https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80', 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80']
+            },
+
+            // ================= 15 BARANG DICARI / HILANG (LOST) =================
+            {
+                id: '16', type: 'lost',
+                title: 'Kunci Motor Yamaha Mio Lanyard Hitam',
+                location: 'Area Parkir Margaasih Bandung', timeRange: '12.00 - 14.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Ahmad Fauzi (Pelapor)',
+                officer: 'SPKT Kepolisian', phone: '6281234567890', time: 'Kemarin',
+                description: 'Hilang kunci motor Yamaha dengan tali gantungan lanyard warna hitam tulisan "Yamaha Racing".',
+                images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80', 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80']
+            },
+            {
+                id: '17', type: 'lost',
+                title: 'HP Samsung Galaxy S23 Ultra Green',
+                location: 'Jalan Merdeka Bandung Wetan', timeRange: '18.30 - 20.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Farhan Maulana',
+                officer: 'SPKT Kepolisian', phone: '628129876543', time: 'Hari ini',
+                description: 'Warna hijau botol (Botanic Green), casing Spigen hitam kasar. Ada goresan tipis di layar kanan atas.',
+                images: ['https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=80', 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=80']
+            },
+            {
+                id: '18', type: 'lost',
+                title: 'Dompet Wanita Fossil Kulit Merah Maroon',
+                location: 'Pasar Senen Jakarta Pusat', timeRange: '09.00 - 11.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Nadia Rahma',
+                officer: 'SPKT Kepolisian', phone: '6281344556677', time: '2 hari lalu',
+                description: 'Berisi e-KTP a.n Nadia Rahma, kartu ATM BCA, BRI, serta uang tunai pecahan seratus ribu.',
+                images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80', 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80']
+            },
+            {
+                id: '19', type: 'lost',
+                title: 'iPad Pro 11 Inch M2 Space Grey',
+                location: 'Area Coffee Shop Kuningan', timeRange: '15.00 - 17.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Kevin Alexander',
+                officer: 'SPKT Kepolisian', phone: '62811889900', time: 'Kemarin',
+                description: 'Menggunakan Smart Folio Case warna abu-abu gelap. Apple Pencil tersambung di atas body.',
+                images: ['https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80']
+            },
+            {
+                id: '20', type: 'lost',
+                title: 'Anjing Toy Poodle Cokelat (Nama: Coco)',
+                location: 'Tebet Raya Jakarta Selatan', timeRange: '07.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Clara Shinta',
+                officer: 'SPKT Kepolisian', phone: '6281700112233', time: 'Hari ini',
+                description: 'Anjing jantan bulu keriting cokelat kemerahan, memakai kalung kulit merah bertuliskan nomor WA.',
+                images: ['https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80', 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80']
+            },
+            {
+                id: '21', type: 'lost',
+                title: 'Tas Selempang Brawn Buff Cokelat',
+                location: 'Taman Lansia Bandung', timeRange: '16.00 - 17.30 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Dika Pratama',
+                officer: 'SPKT Kepolisian', phone: '6285722334455', time: '3 hari lalu',
+                description: 'Tas bahan kulit sintetis cokelat tua berisi kacamata minus frame item, kunci kosan, dan powerbank.',
+                images: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80']
+            },
+            {
+                id: '22', type: 'lost',
+                title: 'STNK Suzuki Swift & SIM C a.n. Maya',
+                location: 'Jalan Raya Cimahi Tengah', timeRange: '08.00 - 09.30 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Maya Utami',
+                officer: 'SPKT Kepolisian', phone: '6281211335577', time: 'Hari ini',
+                description: 'STNK mobil Suzuki Swift silver nopol D 1432 XX terselip di kantong jaket yang terjatuh.',
+                images: ['https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80', 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80']
+            },
+            {
+                id: '23', type: 'lost',
+                title: 'Headphone Bose QuietComfort 45 Hitam',
+                location: 'Bandara Juanda Surabaya', timeRange: '13.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Rizky Febrian',
+                officer: 'SPKT Kepolisian', phone: '6281333221100', time: '2 hari lalu',
+                description: 'Headphone wireless warna hitam matte beserta hardcase oval hitam tertinggal di area ruang tunggu 4.',
+                images: ['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80']
+            },
+            {
+                id: '24', type: 'lost',
+                title: 'Gitar Akustik Taylor GS Mini + Gigbag',
+                location: 'Jl. Riau Bandung (Dekat Cafe)', timeRange: '21.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Kleon Alfeus',
+                officer: 'SPKT Kepolisian', phone: '6281233445566', time: 'Kemarin',
+                description: 'Gitar kayu natural dalam gigbag original Taylor warna cokelat busa tebal. Terjatuh dari bagasi mobil.',
+                images: ['https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80', 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80']
+            },
+            {
+                id: '25', type: 'lost',
+                title: 'Kacamata Ray-Ban Aviator Frame Hitam',
+                location: 'Tangcity Mall Tangerang', timeRange: '14.00 - 16.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Andi Wijaya',
+                officer: 'SPKT Kepolisian', phone: '6287788990011', time: '3 hari lalu',
+                description: 'Lensa polarized hitam, kotak kacamata bahan kulit cokelat asli logo Ray-Ban emas.',
+                images: ['https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80']
+            },
+            {
+                id: '26', type: 'lost',
+                title: 'Smartwatch Garmin Forerunner 265',
+                location: 'Lap. Ganesha ITB Bandung', timeRange: '06.00 - 08.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Dimas Anggara',
+                officer: 'SPKT Kepolisian', phone: '6285611223344', time: 'Hari ini',
+                description: 'Strap karet warna hitam-aqua. Terlepas saat sedang lari pagi di jogging track.',
+                images: ['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&q=80', 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&q=80']
+            },
+            {
+                id: '27', type: 'lost',
+                title: 'Drone DJI Mini 3 Pro + Remote RC',
+                location: 'Pantai Kuta Bali', timeRange: '17.00 - 18.30 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Gede Agus',
+                officer: 'SPKT Kepolisian', phone: '6281999112233', time: '2 hari lalu',
+                description: 'Drone fisik warna abu-abu terang beserta remote layar bawaan dalam tas shoulder bag khusus DJI.',
+                images: ['https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=600&q=80', 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=600&q=80']
+            },
+            {
+                id: '28', type: 'lost',
+                title: 'Berkas Map Merah Ijazah & SKCK Asli',
+                location: 'Jl. Sudirman Palembang', timeRange: '10.00 - 12.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Rahmat Hidayat',
+                officer: 'SPKT Kepolisian', phone: '6285277889900', time: 'Kemarin',
+                description: 'Map mika merah tebal berisi Ijazah S1 Universitas Sriwijaya, Transkrip Nilai, dan SKCK asli.',
+                images: ['https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80', 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80']
+            },
+            {
+                id: '29', type: 'lost',
+                title: 'Sneakers Nike Air Jordan 1 Low Size 43',
+                location: 'Stasiun Kota Malang', timeRange: '19.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Bayu Perkasa',
+                officer: 'SPKT Kepolisian', phone: '6281355667788', time: '3 hari lalu',
+                description: 'Warna kombinasi putih-biru (UNC), tersimpan di dalam totebag kain hitam tulisan "Sneakerstore".',
+                images: ['https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80', 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80']
+            },
+            {
+                id: '30', type: 'lost',
+                title: 'STNK Motor Honda Beat 2021 Hitam',
+                location: 'Area Summarecon Mall Bekasi', timeRange: '15.30 - 17.00 WIB',
+                station: 'SPKT Polres/Polsek Terdekat', finder: 'Siska Wahyuni',
+                officer: 'SPKT Kepolisian', phone: '6281288776655', time: 'Hari ini',
+                description: 'STNK nopol B 4921 KXX atas nama Siska Wahyuni, terbungkus dompet STNK mika transparan.',
+                images: ['https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80', 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80']
+            }
+        ];
+
         const cityRegions = {
             'bdg': { name: 'Kab. Bandung & Margaasih', coords: [-6.9385, 107.5512] },
             'cmh': { name: 'Kota Cimahi', coords: [-6.8732, 107.5421] },
-            'bdg-kota': { name: 'Kota Bandung', coords: [-6.9147, 107.6098] },
-            'jkt-pusat': { name: 'Jakarta Pusat', coords: [-6.1805, 106.8284] },
-            'jkt-selatan': { name: 'Jakarta Selatan', coords: [-6.2615, 106.8106] },
-            'jkt-timur': { name: 'Jakarta Timur', coords: [-6.2250, 106.9004] },
-            'jkt-barat': { name: 'Jakarta Barat', coords: [-6.1683, 106.7588] },
-            'jkt-utara': { name: 'Jakarta Utara', coords: [-6.1214, 106.8837] },
-            'bgr': { name: 'Kota & Kab. Bogor', coords: [-6.5971, 106.7996] },
-            'dpk': { name: 'Kota Depok', coords: [-6.4025, 106.7942] },
-            'tng': { name: 'Kota Tangerang', coords: [-6.1783, 106.6319] },
-            'bks': { name: 'Kota Bekasi', coords: [-6.2383, 106.9756] },
-            'smg': { name: 'Kota Semarang', coords: [-6.9667, 110.4167] },
-            'sby': { name: 'Kota Surabaya', coords: [-7.2575, 112.7521] },
-            'mlg': { name: 'Kota Malang', coords: [-7.9666, 112.6326] },
-            'ygk': { name: 'D.I. Yogyakarta', coords: [-7.7956, 110.3695] },
-            'dps': { name: 'Kota Denpasar Bali', coords: [-8.6705, 115.2126] },
-            'mdn': { name: 'Kota Medan', coords: [3.5952, 98.6722] },
-            'plb': { name: 'Kota Palembang', coords: [-2.9761, 104.7754] },
-            'mks': { name: 'Kota Makassar', coords: [-5.1477, 119.4327] }
+            'bdg-kota': { name: 'Kota Bandung', coords: [-6.9147, 107.6098] }
         };
 
-        const sectors = ['Pusat', 'Utara', 'Selatan', 'Timur', 'Barat', 'Bandara', 'Pelabuhan', 'Kawasan Industri', 'Kecamatan Utama', 'Metro Sektor'];
+        const sectors = ['Pusat', 'Utara', 'Selatan', 'Timur', 'Barat'];
 
         Object.keys(cityRegions).forEach(key => {
             const reg = cityRegions[key];
@@ -749,81 +1267,36 @@
             });
         });
 
-        // EKSPLISIT DATABASE: 20+ BARANG TERDAFTAR LENGKAP
-        const itemsData = [
-            { id: 1, type: 'found', title: 'Dompet Cokelat Eiger & STNK Honda', location: 'Jl. Raya Nanjung, Margaasih', station: 'Polsek Margaasih', finder: 'Rian Hidayat (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini 09:30', description: 'Ditemukan dompet kulit berisi STNK atas nama Budi dan kartu e-money.', images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80'] },
-            { id: 2, type: 'found', title: 'iPhone 12 Pro Max Hitam', location: 'Kawasan Kebayoran Baru', station: 'Polsek Kebayoran Baru', finder: 'Siti Aminah (Terverifikasi KTP)', officer: 'Aipda Rudi Supriyadi', phone: '628111222333', time: '3 hari lalu', description: 'Casing bening, stiker stempel di belakang. Kondisi mati.', images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'] },
-            { id: 3, type: 'found', title: 'Laptop Lenovo ThinkPad', location: 'Perpustakaan Umum Cimahi', station: 'Polres Cimahi', finder: 'Budi Santoso (Terverifikasi KTP)', officer: 'Iptu Bambang Wiyono', phone: '6289876543210', time: '2 hari lalu', description: 'Tas warna abu-abu charger original ada di dalam.', images: ['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80'] },
-            { id: 4, type: 'found', title: 'Kunci Remote Smartkey Honda Vario', location: 'Depan Alfamart Nanjung', station: 'Polsek Margaasih', finder: 'Andi Wijaya (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Kemarin', description: 'Gantungan kayu dengan tombol alarm remote.', images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80'] },
-            { id: 5, type: 'found', title: 'Helm NHK Fullface Merah Glos', location: 'Parkiran Pasar Holis', station: 'Polsek Bandung Kulon', finder: 'Dedi Kurnia (Terverifikasi KTP)', officer: 'Bripda Agus Pramono', phone: '6282111223344', time: 'Hari ini', description: 'Visor bening ada sedikit goresan di bagian atas.', images: ['https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80'] },
-            { id: 6, type: 'found', title: 'Cincin Emas Putih 3 Gram', location: 'Taman Alun-alun Cimahi', station: 'Polres Cimahi', finder: 'Lani Marlina (Terverifikasi KTP)', officer: 'Aipda Rudi Supriyadi', phone: '6289876543210', time: 'Kemarin', description: 'Cincin polos tanpa permata di bangku taman.', images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80'] },
-            { id: 7, type: 'found', title: 'Kamera Canon EOS 1300D Lensa IS', location: 'Gazebo Lapangan Margaasih', station: 'Polsek Margaasih', finder: 'Fikri Haikal (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini', description: 'Tersimpan dalam tas hitam Sony beserta memori 32GB.', images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'] },
-            { id: 8, type: 'found', title: 'Jam Tangan G-Shock Tough Solar', location: 'Lobby BNI Holis', station: 'Polsek Bandung Kulon', finder: 'Roni Pratama (Terverifikasi KTP)', officer: 'Bripda Agus Pramono', phone: '6282111223344', time: '2 hari lalu', description: 'Strap karet hitam, fungsi digital masih hidup.', images: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80'] },
-            { id: 9, type: 'found', title: 'AirPods Pro Gen 2 Case Hijau', location: 'Coffee Shop Margaasih', station: 'Polsek Margaasih', finder: 'Gita Lestari (Terverifikasi KTP)', officer: 'Bripka Heri Setiawan', phone: '6281234567890', time: 'Hari ini', description: 'Case karet silikon hijau army dengan karabiner.', images: ['https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80'] },
-            { id: 10, type: 'found', title: 'Sepatu Basketball Nike Size 43', location: 'GOR Ganesha Cimahi', station: 'Polres Cimahi', finder: 'Taufik Hidayat (Terverifikasi KTP)', officer: 'Iptu Bambang Wiyono', phone: '6289876543210', time: '3 hari lalu', description: 'Kombinasi warna merah putih di tribun penonton.', images: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'] },
-            
-            // Barang Dicari
-            { id: 11, type: 'lost', title: 'Kunci Motor Yamaha Mio Lanyard', location: 'Area Parkir Margaasih', station: 'Polsek Margaasih', finder: 'Pelapor: Ahmad Fauzi', officer: 'Penanganan SPKT Polsek', phone: '6281234567890', time: 'Kemarin 14:00', description: 'Hilang kunci motor dengan tali lanyard warna hitam.', images: ['https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&q=80'] },
-            { id: 12, type: 'lost', title: 'HP Redmi Note 10 Pro Biru', location: 'Angkot Jurusan Cimahi', station: 'Polres Cimahi', finder: 'Pelapor: Maya Kartika', officer: 'Penanganan SPKT Polres', phone: '6289876543210', time: 'Hari ini 08:00', description: 'Casing warna biru navy ada stiker stempel kampus.', images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'] },
-            { id: 13, type: 'lost', title: 'Dompet Pria Eiger Hitam BPKB', location: 'Pasar Holis Bandung', station: 'Polsek Bandung Kulon', finder: 'Pelapor: Hendra Suherman', officer: 'Penanganan SPKT Polsek', phone: '6282111223344', time: 'Kemarin', description: 'Berisi KTP atas nama Hendra beserta SIM A & C.', images: ['https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80'] },
-            { id: 14, type: 'lost', title: 'Tas Laptop Asus ROG Hitam', location: 'Stasiun Kereta Cimahi', station: 'Polres Cimahi', finder: 'Pelapor: Kevin Sanjaya', officer: 'Penanganan SPKT Polres', phone: '6289876543210', time: '3 hari lalu', description: 'Ketinggalan di ruang tunggu peron 2 beserta charger.', images: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80'] },
-            { id: 15, type: 'lost', title: 'Kamera Fujifilm X-T20 Silver', location: 'Kafenya Margaasih', station: 'Polsek Margaasih', finder: 'Pelapor: Nadia Utami', officer: 'Penanganan SPKT Polsek', phone: '6281234567890', time: 'Hari ini', description: 'Body silver strap kulit cokelat tua terlepas di meja.', images: ['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'] }
-        ];
-
-        // LOG ENGINE REALTIME
         const logs = [
-            "BAP Verified: Dompet Cokelat diterima oleh Bripka Heri Setiawan [Polsek Margaasih]",
-            "AI Lens Scan matched query [Kamera Canon] with Item ID #7",
-            "Pelapor Maya Kartika melapor kehilangan Redmi Note 10 Pro [Polres Cimahi]",
-            "Security Audit: KTP Saksi Rian Hidayat terenkripsi dalam sistem BAP"
+            "Realtime Engine Active: Listening to Firestore 'items' collection",
+            "Template Generator Ready: Formatting incoming BAP documents",
+            "Auto-Notification System: Mailer configured for 'lost' category",
+            "BAP Verified: Base64 Document Storage Activated (Spark Free Tier)"
         ];
 
         function populateCityDropdown() {
             const select = document.getElementById('citySelect');
+            if (!select) return;
             select.innerHTML = '';
             Object.keys(cityRegions).forEach(key => {
                 const opt = document.createElement('option');
                 opt.value = key;
-                opt.textContent = `${cityRegions[key].name} (10 Kantor Polisi)`;
+                opt.textContent = `${cityRegions[key].name} (5 Kantor Polisi)`;
                 select.appendChild(opt);
             });
         }
 
-        // GOOGLE LENS ENGINE FUNCTIONS
-        function processHomeLensImage(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                const previewCard = document.getElementById('lensPreviewCard');
-                const imgPreview = document.getElementById('lensImgPreview');
-                const statusText = document.getElementById('lensStatusText');
-
-                previewCard.style.display = 'flex';
-                reader.onload = function (e) {
-                    imgPreview.src = e.target.result;
-                    statusText.textContent = "AI Vision Scanner memindai pola gambar & mengekstrak fitur visual...";
-
-                    setTimeout(() => {
-                        statusText.textContent = "Selesai! AI Mendeteksi: [Kamera Canon / Elektronik]. Menyaring Database...";
-                        document.getElementById('homeLensInput').value = "Kamera Canon";
-                        liveFilterHome();
-                    }, 2000);
-                }
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-
-        function liveFilterHome() {
+        window.liveFilterHome = function() {
             const query = document.getElementById('homeLensInput').value.toLowerCase();
-            renderItems(query);
+            window.renderItems(query);
             document.getElementById('barang').scrollIntoView({ behavior: 'smooth' });
-        }
+        };
 
-        function executeHomeSearch() {
-            liveFilterHome();
-        }
+        window.executeHomeSearch = function() { window.liveFilterHome(); };
 
         function renderTerminalLogs() {
             const box = document.getElementById('terminalLogBox');
+            if (!box) return;
             box.innerHTML = '';
             logs.forEach(log => {
                 const now = new Date().toLocaleTimeString();
@@ -831,85 +1304,94 @@
             });
         }
 
-        function toggleTheme() {
+        window.toggleTheme = function() {
             isDarkMode = !isDarkMode;
             document.body.classList.toggle('light-theme', !isDarkMode);
             document.getElementById('themeBtn').innerHTML = isDarkMode 
                 ? `<i data-lucide="sun" style="width:16px;"></i> Mode Terang` 
                 : `<i data-lucide="moon" style="width:16px;"></i> Mode Gelap`;
-            lucide.createIcons();
-        }
+            if (window.lucide) lucide.createIcons();
+        };
 
-        function switchFeedTab(tabType, element) {
+        window.switchFeedTab = function(tabType, element) {
             currentFeedTab = tabType;
             document.querySelectorAll('.tab-feed-btn').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active');
-            renderItems();
-        }
+            if (element) element.classList.add('active');
+            window.renderItems();
+        };
 
-        function renderItems(customQuery = '') {
+        window.renderItems = function(customQuery = '') {
             const grid = document.getElementById('itemsGrid');
-            const searchQ = customQuery || document.getElementById('homeLensInput').value.toLowerCase();
+            if (!grid) return;
+            const searchQ = customQuery || (document.getElementById('homeLensInput') ? document.getElementById('homeLensInput').value.toLowerCase() : '');
             grid.innerHTML = '';
 
-            const filtered = itemsData.filter(item => {
+            const filtered = window.itemsData.filter(item => {
                 const matchesTab = currentFeedTab === 'all' || item.type === currentFeedTab;
-                const matchesSearch = item.title.toLowerCase().includes(searchQ) || item.location.toLowerCase().includes(searchQ) || item.description.toLowerCase().includes(searchQ);
+                const matchesSearch = (item.title && item.title.toLowerCase().includes(searchQ)) || 
+                                      (item.location && item.location.toLowerCase().includes(searchQ)) || 
+                                      (item.description && item.description.toLowerCase().includes(searchQ));
                 return matchesTab && matchesSearch;
             });
 
             filtered.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'item-card';
+                const displayImg = (item.images && item.images[0]) ? item.images[0] : (item.photoFound || '');
 
                 card.innerHTML = `
-                    <div class="item-img-wrapper" onclick="openDetailModalById(${item.id})">
-                        <img src="${item.images[0]}" class="item-img">
+                    <div class="item-img-wrapper" onclick="openDetailModalById('${item.id}')">
+                        <img src="${displayImg}" class="item-img">
                         <span class="type-badge ${item.type}">${item.type === 'found' ? 'Ditemukan (Aman)' : 'Dicari Hilang'}</span>
-                        <span class="verif-officer-pill"><i data-lucide="shield-check" style="width:12px;"></i> ${item.officer}</span>
+                        <span class="verif-officer-pill"><i data-lucide="shield-check" style="width:12px;"></i> ${item.officer || 'Petugas SPKT'}</span>
                     </div>
                     <div class="item-card-body">
-                        <div class="item-title" onclick="openDetailModalById(${item.id})">${item.title}</div>
+                        <div class="item-title" onclick="openDetailModalById('${item.id}')">${item.title}</div>
                         <div class="item-meta"><i data-lucide="map-pin" style="width:12px;"></i> ${item.location}</div>
+                        <div class="item-meta" style="color:var(--polri-gold-bright);"><i data-lucide="clock" style="width:12px;"></i> ${item.timeRange || '10.00 - 13.00 WIB'}</div>
                         <div class="sec-detail-box">
-                            <div><strong>Saksi Penemu:</strong> ${item.finder}</div>
-                            <div><strong>Petugas Polsek:</strong> ${item.officer}</div>
+                            <div><strong>Pelapor (e-KTP):</strong> ${item.finder}</div>
+                            <div><strong>Petugas Polsek:</strong> ${item.officer || 'SPKT'}</div>
                         </div>
-                        <div style="font-size:0.75rem; color:var(--accent-cyan); font-weight:800; margin-top:4px;">${item.station}</div>
+                        <div style="font-size:0.75rem; color:var(--accent-cyan); font-weight:800; margin-top:4px;">${item.station || 'Polsek Terdekat'}</div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
-            lucide.createIcons();
-        }
+            if (window.lucide) lucide.createIcons();
+        };
 
-        function markSlotUploaded(input) {
+        window.markSlotUploaded = function(input) {
             if(input.files && input.files[0]) {
                 input.parentElement.style.borderColor = 'var(--success-green)';
                 input.parentElement.style.background = 'rgba(16, 185, 129, 0.1)';
             }
-        }
+        };
 
         function initMap() {
+            const mapEl = document.getElementById('policeMap');
+            if (!mapEl) return;
             map = L.map('policeMap').setView(cityRegions['bdg'].coords, 11);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
             updateMapRegion('bdg');
         }
 
-        function changeCityRegion() {
+        window.changeCityRegion = function() {
             const selectedKey = document.getElementById('citySelect').value;
             updateMapRegion(selectedKey);
-        }
+        };
 
         function updateMapRegion(regionKey) {
             const region = cityRegions[regionKey];
+            if (!region || !map) return;
             map.flyTo(region.coords, 11);
 
             mapMarkers.forEach(m => map.removeLayer(m));
             mapMarkers = [];
 
             const sidebar = document.getElementById('stationListSidebar');
-            sidebar.innerHTML = `<h4 style="font-size:0.85rem; color:var(--text-main);">10 Polsek/Polres Wilayah ${region.name}:</h4>`;
+            if (!sidebar) return;
+            sidebar.innerHTML = `<h4 style="font-size:0.85rem; color:var(--text-main);">5 Polsek/Polres Wilayah ${region.name}:</h4>`;
 
             region.stations.forEach(st => {
                 const marker = L.marker(st.coords).addTo(map).bindPopup(`<b>${st.name}</b><br>${st.addr}`);
@@ -926,33 +1408,40 @@
             });
         }
 
-        function openDetailModalById(id) {
-            const item = itemsData.find(i => i.id === id);
+        window.openDetailModalById = function(id) {
+            const item = window.itemsData.find(i => String(i.id) === String(id));
             if (!item) return;
             document.getElementById('dStatusBadge').textContent = item.type === 'found' ? 'DITEMUKAN (AMAN)' : 'DICARI HILANG';
             document.getElementById('dTitle').textContent = item.title;
             document.getElementById('dLokasi').textContent = item.location;
+            document.getElementById('dWaktuKejadian').textContent = item.timeRange || '10.00 - 13.00 WIB';
             document.getElementById('dPenemu').textContent = item.finder;
-            document.getElementById('dPolisi').textContent = item.officer;
-            document.getElementById('dPolsek').textContent = item.station;
+            document.getElementById('dPolisi').textContent = item.officer || 'SPKT Kepolisian';
+            document.getElementById('dPolsek').textContent = item.station || 'Polsek Terdekat';
             document.getElementById('dDeskripsi').textContent = item.description;
-            document.getElementById('dMainImg').src = item.images[0];
-            openModal('modalDetailBarang');
-        }
+            
+            const img1 = (item.images && item.images[0]) ? item.images[0] : item.photoFound;
+            const img2 = (item.images && item.images[1]) ? item.images[1] : (item.photoPolsek || img1);
+            
+            document.getElementById('dMainImg').src = img1 || '';
+            document.getElementById('dPolsekImg').src = img2 || '';
+            window.openModal('modalDetailBarang');
+        };
 
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-        function handleFormSubmit(e, type) {
-            e.preventDefault();
-            alert('Laporan Sukses Diterbitkan & Diverifikasi dalam Sistem POLRI!');
-            closeModal(type === 'found' ? 'modalPenemu' : 'modalPencari');
-        }
+        window.openModal = function(id) { 
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active'); 
+        };
+        
+        window.closeModal = function(id) { 
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active'); 
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             populateCityDropdown();
-            lucide.createIcons();
-            renderItems();
+            if (window.lucide) lucide.createIcons();
+            window.renderItems();
             initMap();
             renderTerminalLogs();
         });
